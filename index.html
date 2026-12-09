@@ -1067,6 +1067,18 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
 #bali-route .bali-contents li{position:relative;margin:0;padding:0 0 0 14px;line-height:1.35}
 #bali-route .bali-contents li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;background:currentColor;border-radius:50%}
 @media(max-width:440px),(min-width:651px) and (max-width:780px){#bali-route .bali-contents{grid-template-columns:1fr}}
+</style><style>
+.bali-panel-stack { display: contents }
+@media (max-width:699px), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:950px) {
+  #prototype-notice .success-cover { display:none }
+  #prototype-notice .postcard-plane { width:min(41%,155px); left:8%; top:50%; transform:translateY(-50%) rotate(-8deg) }
+  #prototype-notice .postcard-compass { width:min(23%,86px); right:17%; top:50%; bottom:auto; transform:translateY(-50%) rotate(12deg) }
+  #bali-route .bali-book > .bali-jacket { display:none!important }
+  #bali-route .bali-panel-stack { display:grid; grid-template-columns:minmax(0,1fr) }
+  #bali-route .bali-panel-stack > .bali-panel { grid-area:1/1; align-self:stretch }
+  #bali-route .bali-panel-stack > .bali-panel[hidden] { display:block!important; visibility:hidden; pointer-events:none }
+  #guides .guide-rail { padding-bottom:18px }
+}
 </style></head>
 <body class="">
 
@@ -1292,8 +1304,8 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  <p class="kicker">Электронный гайд</p><h2 id="bali-route-title">Бали. Три маршрута для соло-поездки</h2>
  <p class="bali-vibe">От рисовых террас Убуда до рассвета с дельфинами у берегов Ловины.</p>
  <div class="bali-tabs" role="group" aria-label="Разделы гайда"><button type="button" data-panel="bp0" aria-controls="bp0" aria-pressed="true">Что внутри</button><button type="button" data-panel="bp1" aria-controls="bp1" aria-pressed="false">Маршрут 1</button><button type="button" data-panel="bp2" aria-controls="bp2" aria-pressed="false">Маршрут 2</button><button type="button" data-panel="bp3" aria-controls="bp3" aria-pressed="false">Маршрут 3</button></div>
- <section class="bali-panel" id="bp0" aria-label="Что внутри гайда"><ul class="bali-contents"><li>3 варианта маршрута</li><li>Смета поездки</li><li>Достопримечательности</li><li>Документы и визы</li><li>Кафе и рестораны</li><li>Экстренные контакты</li><li>Рекомендации по сбору вещей</li><li>Мини-словарь</li></ul></section><section class="bali-panel" id="bp1" aria-labelledby="bp-title1" hidden><h3 id="bp-title1">Джунгли и рисовые террасы</h3><p>После скал Улувату задержись в Убуде. Утром пройдись вдоль рисовых террас, днём укройся в тени джунглей, а в конце поездки отдохни у океана в Чангу.</p></section><section class="bali-panel" id="bp2" aria-labelledby="bp-title2" hidden><h3 id="bp-title2">Океан и красивые закаты</h3><p>Из зелёного Убуда отправляйся в Семиньяк встречать закат на пляже. Последние дни проведи в Нуса-Дуа — с купанием и долгими прогулками вдоль берега.</p></section><section class="bali-panel" id="bp3" aria-labelledby="bp-title3" hidden><h3 id="bp-title3">Расширенный маршрут: от вулканов до плавания с дельфинами</h3><p>Начни в Убуде с поездки к вулканическим озёрам, затем посмотри на океан со скал Улувату. В Ловине выйди в море на рассвете — здесь можно увидеть дельфинов в природе.</p></section>
- <div class="bali-order"><div class="guide-prices"><strong class="guide-price">2&nbsp;500 ₽</strong></div><button class="btn" type="button" id="bali-buy">Купить гайд</button></div>
+ <div class="bali-panel-stack"><section class="bali-panel" id="bp0" aria-label="Что внутри гайда"><ul class="bali-contents"><li>3 варианта маршрута</li><li>Смета поездки</li><li>Достопримечательности</li><li>Документы и визы</li><li>Кафе и рестораны</li><li>Экстренные контакты</li><li>Рекомендации по сбору вещей</li><li>Мини-словарь</li></ul></section><section class="bali-panel" id="bp1" aria-labelledby="bp-title1" hidden><h3 id="bp-title1">Джунгли и рисовые террасы</h3><p>После скал Улувату задержись в Убуде. Утром пройдись вдоль рисовых террас, днём укройся в тени джунглей, а в конце поездки отдохни у океана в Чангу.</p></section><section class="bali-panel" id="bp2" aria-labelledby="bp-title2" hidden><h3 id="bp-title2">Океан и красивые закаты</h3><p>Из зелёного Убуда отправляйся в Семиньяк встречать закат на пляже. Последние дни проведи в Нуса-Дуа — с купанием и долгими прогулками вдоль берега.</p></section><section class="bali-panel" id="bp3" aria-labelledby="bp-title3" hidden><h3 id="bp-title3">Расширенный маршрут: от вулканов до плавания с дельфинами</h3><p>Начни в Убуде с поездки к вулканическим озёрам, затем посмотри на океан со скал Улувату. В Ловине выйди в море на рассвете — здесь можно увидеть дельфинов в природе.</p></section>
+ </div><div class="bali-order"><div class="guide-prices"><strong class="guide-price">2&nbsp;500 ₽</strong></div><button class="btn" type="button" id="bali-buy">Купить гайд</button></div>
  </div></div></dialog>
 
 <dialog class="po" id="prototype-notice" aria-labelledby="prototype-message">
