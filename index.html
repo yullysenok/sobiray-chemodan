@@ -1234,19 +1234,6 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  #bali-route .tiny{font-size:12px;line-height:1.2}
 }
 </style><style>
-@media(min-width:700px) and (min-height:501px), (min-width:951px){
-#world{padding:60px 4vw!important;height:auto;min-height:0}
-#world .sg-stage{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center;max-width:1340px;margin:auto}
-#world .sg-content{margin:0;text-align:left;align-items:flex-start}
-#world .sg-title{font-size:clamp(44px,5.4vw,86px)}
-#world .sg-gallery{width:100%}
-#world .sg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,16px)}
-#world .sg-tag{font-size:clamp(10px,.87vw,14px);padding:2px 4px;left:4%;max-width:92%;line-height:1.15}
-}
-#world .sg-gallery{overflow:hidden}
-#world .sg-item{overflow:hidden;border-radius:8px;min-width:0}
-@keyframes arrive{from{transform:translateY(45%);opacity:0}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:no-preference){#world.dealt figure{animation:arrive .65s cubic-bezier(.15,.6,.2,1) var(--delay) both}}
 .hero-walk,.steps-photo img,.postcard-plane{filter:url(#matte)}
 #prototype-notice[open],#nextGuide[open]{inset:0;margin:auto;max-height:94dvh;overflow:auto}
 #prototype-notice a.btn{text-decoration:none;display:inline-flex;justify-content:center;align-items:center}
@@ -1260,8 +1247,36 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
 .guide .guide-card-link{z-index:2}
 .guide .guide-cart{position:relative;z-index:3}
 @media(max-width:550px){#nextGuide form{flex-direction:column;text-align:center;gap:4px}#nextGuide img{width:min(50%,20vh)}#nextGuide{padding:22px}}
-@media(max-width:899px){.hero-art .d1{display:none}.hero-art .hero-balloon{top:-5%}} .hero-balloon,.hero .deco,.steps-photo img{filter:url(#matte)}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple.png"><meta name="theme-color" content="#f9f2e6"><script src="settings.js"></script><script src="catalog-seed.js"></script><script src="orders.js"></script>
-<style>.platforms a,.ep-listen,.success-actions a{text-decoration:none}.success-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.success-actions>*{flex:1 1 125px}.trip-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.trip-tools button,.trip-tools a{font:inherit;color:#7a3428;background:#fffbf4;border:1px solid #6e625a;border-radius:8px;padding:8px 12px}.trip-tools p{width:100%;margin:0}.guide-region:has(.guide-rail:empty){display:none}#catalog-buy[hidden]{display:none}.success-actions .btn{white-space:normal}#catalog-note{font-size:.9em}</style></head>
+@media(max-width:899px){.hero-art .d1{display:none}.hero-art .hero-balloon{top:-5%}} .hero-balloon,.hero .deco,.steps-photo img{filter:url(#matte)}</style><meta name="theme-color" content="#f9f2e6"><script src="settings.js"></script><script src="catalog-seed.js"></script><script src="orders.js"></script>
+<style>.platforms a,.ep-listen,.success-actions a{text-decoration:none}.success-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.success-actions>*{flex:1 1 125px}.guide-region:has(.guide-rail:empty){display:none}#catalog-buy[hidden]{display:none}.success-actions .btn{white-space:normal}#catalog-note{font-size:.9em}</style><style>
+@media (max-width:760px), (pointer:coarse) {
+  #bali-route .bali-book { display:block }
+  #bali-route .bali-book > .bali-jacket, #nextGuide form > img { display:none!important }
+  #guide-cart #cart-email { font-size:16px }
+  #guide-cart[open] {
+    box-sizing:border-box;
+    position:fixed;
+    inset:var(--cart-top,8px) 0 auto;
+    margin:0 auto;
+    max-height:var(--cart-height,calc(100dvh - 16px));
+    overflow:auto;
+    overscroll-behavior:contain;
+    scroll-padding-block:16px;
+  }
+}
+</style><style>
+.account-inner{max-width:920px;margin:auto}
+.account-login{max-width:420px;display:grid;gap:12px}
+.account-login label{display:grid;gap:4px;font-weight:600}
+.account-login input{width:100%;padding:10px 12px;border:1px solid var(--ink);border-radius:8px;font:inherit;background:var(--card)}
+.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#my-guides:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),220px));gap:16px}
+#my-guides article{border:1px solid var(--ink);border-radius:8px;padding:12px;background:var(--card)}
+#my-guides article img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}
+#checkout-error,#account-status{color:#912b25}
+#account [hidden]{display:none!important}
+@media(max-width:400px){.site-nav li a{font-size:.77rem;padding-inline:3px}}
+</style></head>
 <body class=""><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0.02 0.18 0.42 0.66 0.87 1 1"/></feComponentTransfer></filter></defs></svg>
 
 <!-- библиотека рисунков: винтажная ботаника и атрибуты путешествий -->
@@ -1309,7 +1324,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   </defs>
 </svg>
 
-<nav class="site-nav" aria-label="Основная навигация"><a class="site-brand" href="#home">Собирай чемодан</a><ul><li><a href="#home" aria-current="page">Главная</a></li><li><a href="#guides">Гайды</a></li><li><a href="#podcast">Подкаст</a></li><li><a href="#faq">Вопросы<span class="faq-tail"> и ответы</span></a></li><li><button type="button" id="menu-cart" aria-label="Корзина" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="cart-count" hidden>1</span></button></li></ul></nav><div id="cart-notice" role="status"></div><main><div class="" data-view="home">
+<nav class="site-nav" aria-label="Основная навигация"><a class="site-brand" href="#home">Собирай чемодан</a><ul><li><a href="#home" aria-current="page">Главная</a></li><li><a href="#guides">Гайды</a></li><li><a href="#podcast">Подкаст</a></li><li><a href="#faq">Вопросы<span class="faq-tail"> и ответы</span></a></li><li><a href="#account" aria-label="Личный кабинет">Кабинет</a></li><li><button type="button" id="menu-cart" aria-label="Корзина" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="cart-count" hidden>1</span></button></li></ul></nav><div id="cart-notice" role="status"></div><main><div class="" data-view="home">
 
 <!-- 1. Первый экран. Обещание -->
 <header class="sec paper hero" id="top">
@@ -1400,7 +1415,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   <img loading="lazy" class="deco tl" src="assets/e028e28d7e3b7e80.webp" alt="" width="360" height="191" style="top:32px;left:1%;width:clamp(84px,12vw,205px);max-width:calc((100% - min(78vw,930px))/2 - 1% - 12px);height:auto">
   <svg class="deco hide-m" viewBox="0 0 176 145" aria-hidden="true" style="right:5%;top:80px;width:130px;rotate:-8deg"><use href="#stk-camera1"/></svg>
   <div class="col reveal">
-    <h1>Подкаст</h1><p>Три выпуска подкаста Travel Time для тех, кто собирается в дорогу. Выбери историю, чтобы послушать разговор с путешественниками.</p></div>
+    <h1>Подкаст</h1><p>В выпусках подкаста блогеры, эксперты, турагенты и другие представители индустрии делятся опытом и советами, которые помогут почувствовать уверенность в одиночной поездке. Мы показываем, что соло-путешествия — это совсем не страшно.</p></div>
   <div class="col"><p class="pl-title">Все выпуски на платформе</p><div class="platforms"><a class="pl" href="https://music.yandex.ru/album/6880299" target="_blank" rel="noopener"><span class="pl-ic"><img src="assets/d9fa50c9d0526716.png" alt=""></span>Яндекс Музыка</a></div></div>
   <div class="wide cards3">
     <article class="ep reveal">
@@ -1409,7 +1424,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
           <picture class="episode-cover"><source media="(max-width:699px)" srcset="assets/2f0a32f5aba7ea25.webp"><img loading="lazy" src="assets/e0467b2884fec394.webp" width="900" height="600" alt="Обложка выпуска: рюкзак и полевые цветы"></picture>
         </div>
       </figure>
-      <h3>Как найти себя в пути?</h3><a class="btn line ep-listen" href="https://soundstream.media/clip/kak-nayti-sebya-v-puti" target="_blank" rel="noopener" aria-label="Слушать выпуск «Как найти себя в пути?»">Слушать</a>
+      <h3>Как подготовиться к первой соло-поездке?</h3><a class="btn line ep-listen" href="https://soundstream.media/clip/kak-nayti-sebya-v-puti" target="_blank" rel="noopener" data-episode-title="Как найти себя в пути?" aria-label="Слушать выпуск «Как найти себя в пути?»">Слушать</a>
     </article>
     <article class="ep reveal">
       <figure>
@@ -1417,7 +1432,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
           <picture class="episode-cover"><source media="(max-width:699px)" srcset="assets/4e5f08a0a04a577c.webp"><img loading="lazy" src="assets/0e69199336bfcbc0.webp" width="900" height="600" alt="Обложка выпуска: паспорт, самолёт и ландыши"></picture>
         </div>
       </figure>
-      <h3>Что нужно для переезда в Грузию?</h3><a class="btn line ep-listen" href="https://soundstream.media/clip/chto-nuzhno-dlya-pereyezda-v-gruziyu" target="_blank" rel="noopener" aria-label="Слушать выпуск «Что нужно для переезда в Грузию?»">Слушать</a>
+      <h3>Визы, документы, паспорт. Как разобраться с документами для поездки в новую страну?</h3><a class="btn line ep-listen" href="https://soundstream.media/clip/chto-nuzhno-dlya-pereyezda-v-gruziyu" target="_blank" rel="noopener" data-episode-title="Что нужно для переезда в Грузию?" aria-label="Слушать выпуск «Что нужно для переезда в Грузию?»">Слушать</a>
     </article>
     <article class="ep reveal">
       <figure>
@@ -1425,7 +1440,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
           <picture class="episode-cover"><source media="(max-width:699px)" srcset="assets/b49c179f1f16762a.webp"><img loading="lazy" src="assets/942830b1afdd1242.webp" width="900" height="600" alt="Обложка выпуска: шляпа и цветы"></picture>
         </div>
       </figure>
-      <h3>Исследуем мир русских заброшек</h3><a class="btn line ep-listen" href="https://soundstream.media/clip/issleduyem-mir-russkikh-zabroshek-forty-osobnyaki-pioner-lagerya-i-usad-by-gde-iskat-i-kak-popast" target="_blank" rel="noopener" aria-label="Слушать выпуск «Исследуем мир русских заброшек»">Слушать</a>
+      <h3>А вдруг мне будет одиноко? Как построить маршрут и не зависеть от шумной компании?</h3><a class="btn line ep-listen" href="https://soundstream.media/clip/issleduyem-mir-russkikh-zabroshek-forty-osobnyaki-pioner-lagerya-i-usad-by-gde-iskat-i-kak-popast" target="_blank" rel="noopener" data-episode-title="Исследуем мир русских заброшек" aria-label="Слушать выпуск «Исследуем мир русских заброшек»">Слушать</a>
     </article>
   </div>
 </section>
@@ -1443,7 +1458,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     </details>
     <details class="reveal">
       <summary>Как открыть гайд после заказа?</summary>
-      <div class="answer">После оформления нажми «Скачать гайд».</div>
+      <div class="answer">После оформления PDF появится в кабинете в разделе «Мои гайды».</div>
     </details>
     <details class="reveal">
       <summary>Где слушать подкаст?</summary>
@@ -1456,13 +1471,25 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   </div>
 </section>
 
-</div></main><footer class="sec">
+</div><section class="sec" data-view="account" id="account">
+ <div class="wide account-inner">
+  <h1>Личный кабинет</h1><p id="account-info"></p>
+  <form class="account-login" hidden>
+   <label>Почта<input type="email" name="email" autocomplete="username" required></label>
+   <label>Пароль<input type="password" name="password" autocomplete="current-password" minlength="8" required></label>
+   <div class="account-actions"><button class="btn" type="submit" value="signin">Войти</button><button class="btn line" type="submit" value="signup">Создать аккаунт</button></div>
+  </form>
+  <p id="account-status" role="status"></p>
+  <h2 id="my-guides-title" hidden>Мои гайды</h2><div id="my-guides" hidden></div>
+  <div class="account-actions"><a class="btn line" href="#guides">К каталогу</a><button type="button" class="btn line" id="account-order" hidden>Вернуться к заказу</button><button type="button" class="btn line" id="account-exit" hidden>Выйти</button></div>
+ </div>
+</section></main><footer class="sec">
   <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V56C200 20 420 0 720 22s520 52 720 14V80Z"/></svg>
   <div class="wide">
     <span class="logo">Собирай чемодан</span>
     
     <time datetime="2026-10-29">29 октября 2026</time>
-    <div class="trip-tools"><button id="install" type="button">Добавить на главный экран</button><a id="saved-guide" hidden>Мой гайд офлайн</a><p role="status" id="install-hint"></p></div><p class="foot-note">Учебный проект НИУ ВШЭ.</p>
+    <p class="foot-note">Учебный проект НИУ ВШЭ.</p>
   </div>
 </footer>
 
@@ -1503,9 +1530,9 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     <div class="success-copy">
       <h3 id="prototype-message">Спасибо за заказ!</h3>
       <p>Желаем самых красочных закатов на острове и ярких впечатлений.</p>
-      <p class="success-delivery"><span id="mail-result"></span><br> <strong id="success-email"></strong></p>
+      <p class="success-delivery" id="order-complete"></p>
       <p class="success-help">Ошибка в адресе или есть вопрос? <a href="mailto:iyuliylis@icloud.com">Напиши нам</a>.</p>
-      <div class="success-actions"><button class="btn" type="submit">На главную</button><a id="download-guide" class="btn" href="bali.pdf" download autofocus>Скачать гайд</a></div>
+      <div class="success-actions"><button class="btn" id="success-account" type="button">Мои гайды</button><a id="download-guide" class="btn" href="bali.pdf" download autofocus>Скачать гайд</a></div>
     </div>
   </form>
 </dialog>
@@ -1522,11 +1549,8 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     <aside class="cart-promo" aria-label="Подарок к заказу" hidden><div class="promo-details"><img class="promo-cover" loading="lazy" src="assets/2e882ba36c76d8d9.webp" width="390" height="585" alt="Обложка новогоднего гайда"><div><div class="promo-heading"><img loading="lazy" src="assets/3c50a631249b3553.webp" width="42" height="42" alt=""><strong>Подарок к заказу</strong></div><h4>Новогоднее путешествие</h4><p>10 маршрутов по России на январские праздники.</p></div></div><p class="promo-deadline">Оформи заказ в течение часа, чтобы получить гайд в подарок. <b id="promo-clock" role="timer" aria-label="До окончания акции"></b></p></aside></div>
     <section class="basket-total"><h3>Итог заказа</h3>
       <dl><div><dt>Товаров в корзине</dt><dd>1</dd></div><div><dt>Общая сумма</dt><dd>2&nbsp;500 ₽</dd></div></dl>
-      <label for="cart-email">Почта</label>
-      <input id="cart-email" required type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="cart-delivery cart-email-error">
-      <p id="cart-email-error" role="alert" hidden></p>
-      <p id="cart-delivery">После оформления PDF можно скачать.</p>
-      <label class="mail-opt"><input type="checkbox">Хочу получать email-рассылку о новых гайдах и акциях</label>
+      <p>Гайд и подарочная обложка по акции появятся в личном кабинете после заказа.</p>
+      <p id="checkout-error" role="alert" hidden></p>
       <button class="btn" id="checkout-preview" type="button" aria-haspopup="dialog">Оформить заказ</button>
     </section>
   </div>
@@ -1537,17 +1561,14 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
 (function(){
   const route = document.getElementById('bali-route');
   const tabs = route.querySelectorAll('[data-panel]');
-const art=route.querySelector('.atlas-wrap'), map=art.querySelector('.atlas'), tip=map.querySelector('.tiny'), narrow=matchMedia('(max-width:760px)');
+const art=route.querySelector('.atlas-wrap'), map=art.querySelector('.atlas'), tip=map.querySelector('.tiny');
 let current, pinned;
 function dismiss(){tip.hidden=true;current=pinned=null}
 function placeMap(){
  dismiss();
- if(narrow.matches)route.querySelector('.bali-tabs').before(art);
- else route.querySelector('.bali-jacket').prepend(art);
  const overview=route.querySelector('[data-panel="bp0"]').getAttribute('aria-pressed')==='true';
- art.style.visibility=narrow.matches||overview?'visible':'hidden';
+ art.style.visibility=overview?'visible':'hidden';
 }
-narrow.addEventListener('change',placeMap);
 function showSpot(el){
  current=el;
  tip.querySelector('b').textContent=el.dataset.name;
@@ -1570,7 +1591,7 @@ route.addEventListener('close',dismiss);
 window.addEventListener('resize',dismiss);
 placeMap();
   function selectPanel(id) {
-    dismiss();art.style.visibility=narrow.matches||id==='bp0'?'visible':'hidden';
+    dismiss();art.style.visibility=id==='bp0'?'visible':'hidden';
     for (const gallery of route.querySelectorAll('[data-gallery]')) {
       gallery.hidden = gallery.dataset.gallery !== id;
     }
@@ -1597,55 +1618,39 @@ placeMap();
     location.assign(document.querySelector('.site-nav a[href$="#guides"]').href);
     window.scrollTo(0, 0);
   });
-  const email = document.getElementById('cart-email');
-  const error = document.getElementById('cart-email-error');
+  const error = document.getElementById('checkout-error');
   const confirmation = document.getElementById('prototype-notice');
-  function clearEmailError(){
-    email.removeAttribute('aria-invalid');
-    error.hidden = true;
-  }
-  email.addEventListener('input', clearEmailError);
   document.getElementById('checkout-preview').addEventListener('click', async event => {
     const submit=event.currentTarget;
-    if (!email.validity.valid){
-      error.textContent = email.validity.valueMissing ? 'Необходимо ввести электронную почту' : 'Проверьте адрес электронной почты';
-      error.hidden = false;
-      email.setAttribute('aria-invalid','true');
-      email.focus();
-      return;
-    }
-    clearEmailError();
+    error.hidden=true;
     const guide=Trip.current();
     if(!guide || guide.status!=='ready'){error.textContent='Гайд пока недоступен. Вернись в каталог.';error.hidden=false;return}
-    const address=email.value.trim();
-    const recipient=confirmation.querySelector('#success-email');
+    if(!Account.signedIn()){
+      cart.close();
+      location.hash='account';
+      return;
+    }
+    const withGift=guide.id==='bali' && expiry>Date.now();
     submit.disabled=true;
     submit.textContent='Оформляем…';
     cart.setAttribute('aria-busy','true');
     try {
-      const result=await Trip.order(guide,address);
-      confirmation.querySelector('#mail-result').textContent=result;
-      recipient.textContent=Trip.configured ? address : '';
+      await Account.add(guide,withGift);
+      confirmation.querySelector('#order-complete').textContent=withGift?'Гайд и подарок добавлены в кабинет.':'Гайд добавлен в кабинет.';
       const download=document.querySelector('#download-guide');
       download.href=guide.pdf;
       download.download=guide.id+'.pdf';
       if(guide.id!=='bali') confirmation.querySelector('.success-copy > p').textContent='Пусть путешествие принесёт яркие впечатления!';
       else confirmation.querySelector('.success-copy > p').textContent='Желаем самых красочных закатов на острове и ярких впечатлений.';
       confirmation.querySelector('.success-cover').src=guide.cover;
-      window.keepGuide?.(guide);
     } catch(e) {
       error.hidden=false;error.textContent=e.message;return;
     } finally {submit.disabled=false;submit.textContent='Оформить заказ';cart.removeAttribute('aria-busy')}
     if(cart.open)cart.close();
     setAdded(false);
-    email.value = '';
-    cart.querySelector('.mail-opt input').checked = false;
     confirmation.showModal();confirmation.scrollTop=0;
   });
-  confirmation.addEventListener('close', () => {
-    location.assign(document.querySelector('.site-brand').href);
-    window.scrollTo(0,0);
-  });
+  document.querySelector('#success-account').onclick=()=>{confirmation.close();location.hash='account';};
   const menuCart = document.getElementById('menu-cart');
   const count = document.getElementById('cart-count');
   const notice = document.getElementById('cart-notice');
@@ -1676,7 +1681,9 @@ placeMap();
     if (!promo.hidden) ticker = setInterval(paintOffer,1000);
   }
   cart.addEventListener('close', () => clearInterval(ticker));
+  document.querySelector('#account-order').onclick=()=>menuCart.click();
   function renderCart(){
+    document.querySelector('#account-order').hidden=!added;
     Trip.paintCart();
     syncOffer();
     item.hidden = remove.hidden = count.hidden = !added;
@@ -1937,9 +1944,77 @@ window.addEventListener('hashchange',()=>{const target=document.getElementById(l
 </script>
 <script>
 (function(){
-const world=document.querySelector('#world');
-world.querySelectorAll('li').forEach((el,i)=>el.style.setProperty('--delay',i*58+'ms'));
-new IntersectionObserver(([entry],observer)=>{if(entry.isIntersecting){world.classList.add('dealt');observer.disconnect()}},{threshold:.1}).observe(world);
+  var sec=document.querySelector('.sg'); if(!sec) return;
+  const phoneLayout = matchMedia('(max-width:699px), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:950px)');
+  if (phoneLayout.matches) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const arrival = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          sec.classList.add('mobile-arrival');
+          arrival.disconnect();
+        }
+      }, {threshold:0.25});
+      arrival.observe(sec);
+    }
+    return;
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<700) return;
+  sec.classList.add('sg-anim');
+  var stage=sec.querySelector('.sg-stage'), grid=sec.querySelector('.sg-grid'),
+      items=[].slice.call(sec.querySelectorAll('.sg-item')), title=sec.querySelector('.sg-title'),
+      content=sec.querySelector('.sg-content');
+  var cols=[[],[],[]]; items.forEach(function(el,i){cols[i%3].push(el)});
+  var clamp=function(v){return v<0?0:v>1?1:v},
+      e1=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2},
+      e3=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var titleShift=0, open=false, sideShift=0, verticalShift=0;
+  function measure(){
+    sec.classList.remove('is-open'); title.style.transform='none';
+    var c=content.getBoundingClientRect(), t=title.getBoundingClientRect();
+    titleShift=(c.top+c.height/2)-(t.top+t.height/2);
+    // Leave room for the final untransformed copy inside the scaled three-column grid.
+    var children=Array.from(content.children), scale=2.05, gutter=26;
+    var width=Math.max(...children.map(el=>el.offsetWidth));
+    var height=children[children.length-1].offsetTop+children[children.length-1].offsetHeight-title.offsetTop;
+    var style=getComputedStyle(grid), cardWidth=items[0].offsetWidth;
+    sideShift=Math.max(cardWidth*.4,(width/2+gutter)/scale-cardWidth/2-parseFloat(style.columnGap));
+    verticalShift=Math.max(items[0].offsetHeight*.4,(height/2+gutter)/scale-parseFloat(style.rowGap)/2);
+    title.style.transform=open?'none':'translateY('+titleShift+'px)';
+    if(open) sec.classList.add('is-open');
+  }
+  var P=0;
+  function render(){
+    var vh=sec.offsetHeight, p=P;
+    var gh=grid.offsetHeight, dy=vh-(vh-gh)/2;
+    var z=e3(clamp((p-.36)/.5)), zc=e1(clamp((p-.62)/.26));
+    grid.style.transform='scale('+(1+1.05*z)+')';
+    cols.forEach(function(col,ci){
+      var fromTop=ci%2===0, n=col.length;
+      col.forEach(function(el,ri){
+        var rank=fromTop?(n-1-ri):ri;
+        var t=e1(clamp((p-rank*.03)/(.42-(n-1)*.03)));
+        var y=(1-t)*dy*(fromTop?-1:1);
+        var xp=(ci-1)*sideShift*z;
+        var yp=ci===1?(ri<n/2?-1:1)*verticalShift*zc:0;
+        el.style.transform='translate('+xp+'px,'+yp+'px) translateY('+y.toFixed(1)+'px)';
+      });
+    });
+    var should=p>=.88;
+    if(should!==open){open=should; sec.classList.toggle('is-open',open); title.style.transform=open?'none':'translateY('+titleShift+'px)';}
+  }
+  var DUR=3600, started=false;
+  function play(){
+    if(started) return; started=true; var t0=null;
+    function step(t){ if(!t0) t0=t; P=Math.min((t-t0)/DUR,1); render(); if(P<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  measure(); render();
+  if ('ResizeObserver' in window) {
+    var geometryObserver=new ResizeObserver(function(){measure();render()});
+    Array.from(content.children).concat(grid).forEach(el=>geometryObserver.observe(el));
+  }
+  new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting) play();});},{threshold:.55}).observe(sec);
+  addEventListener('resize',function(){measure();render()});
 })();
 </script><script>
 (() => {
@@ -2011,5 +2086,29 @@ const card=document.getElementById(id),pic=card.querySelector('img'),name=pic.al
 btn.className='guide-card-link';btn.setAttribute('aria-label','Посмотреть направление «'+name+'»');btn.setAttribute('aria-haspopup','dialog');
 btn.onclick=()=>{preview.querySelector('img').src=pic.src;preview.querySelector('h2').textContent=name;preview.querySelector('p').textContent=idea;preview.showModal()};card.append(btn)}
 preview.onclick=e=>{if(e.target===preview)preview.close()};
-</script><script src="episodes.js"></script><script src="catalog-ui.js"></script><script src="install.js"></script></body>
+</script><script src="episodes.js"></script><script src="catalog-ui.js"></script><script>
+(() => {
+  const view=window.visualViewport;
+  const cart=document.getElementById('guide-cart');
+  if(view){
+    const resize=()=>{
+      if(!cart.open)return;
+      cart.style.setProperty('--cart-top',(view.offsetTop+8)+'px');
+      cart.style.setProperty('--cart-height',Math.max(1,view.height-16)+'px');
+
+    };
+    view.addEventListener('resize',resize);
+    view.addEventListener('scroll',resize);
+    new MutationObserver(resize).observe(cart,{attributes:true,attributeFilter:['open']});
+  }
+  // Existing installations used this worker. Retire only this site's registration.
+  navigator.serviceWorker?.getRegistrations().then(registrations=>{
+    const workerUrl=new URL('./sw.js',location.href).href;
+    for(const registration of registrations){
+      if([registration.active,registration.waiting,registration.installing]
+          .some(worker=>worker?.scriptURL===workerUrl))registration.unregister();
+    }
+  }).catch(()=>{});
+})();
+</script><script src="account-config.js"></script><script src="account.js"></script></body>
 </html>

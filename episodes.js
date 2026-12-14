@@ -13,7 +13,7 @@
       const episodes=data.volumes.flat();
       const clean=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/gu,'');
       for(const card of document.querySelectorAll('#podcast .ep')){
-        const title=clean(card.querySelector('h3').textContent);
+        const title=clean(card.querySelector('.ep-listen').dataset.episodeTitle);
         const episode=episodes.find(e=>e.title && clean(e.title).includes(title));
         if(episode && /^\d+$/.test(episode.id))card.querySelector('.ep-listen').href='https://music.yandex.ru/album/6880299/track/'+episode.id;
       }
