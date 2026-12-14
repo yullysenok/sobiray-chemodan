@@ -1264,18 +1264,6 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     scroll-padding-block:16px;
   }
 }
-</style><style>
-.account-inner{max-width:920px;margin:auto}
-.account-login{max-width:420px;display:grid;gap:12px}
-.account-login label{display:grid;gap:4px;font-weight:600}
-.account-login input{width:100%;padding:10px 12px;border:1px solid var(--ink);border-radius:8px;font:inherit;background:var(--card)}
-.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-#my-guides:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),220px));gap:16px}
-#my-guides article{border:1px solid var(--ink);border-radius:8px;padding:12px;background:var(--card)}
-#my-guides article img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}
-#checkout-error,#account-status{color:#912b25}
-#account [hidden]{display:none!important}
-@media(max-width:400px){.site-nav li a{font-size:.77rem;padding-inline:3px}}
 </style></head>
 <body class=""><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0.02 0.18 0.42 0.66 0.87 1 1"/></feComponentTransfer></filter></defs></svg>
 
@@ -1324,7 +1312,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   </defs>
 </svg>
 
-<nav class="site-nav" aria-label="Основная навигация"><a class="site-brand" href="#home">Собирай чемодан</a><ul><li><a href="#home" aria-current="page">Главная</a></li><li><a href="#guides">Гайды</a></li><li><a href="#podcast">Подкаст</a></li><li><a href="#faq">Вопросы<span class="faq-tail"> и ответы</span></a></li><li><a href="#account" aria-label="Личный кабинет">Кабинет</a></li><li><button type="button" id="menu-cart" aria-label="Корзина" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="cart-count" hidden>1</span></button></li></ul></nav><div id="cart-notice" role="status"></div><main><div class="" data-view="home">
+<nav class="site-nav" aria-label="Основная навигация"><a class="site-brand" href="#home">Собирай чемодан</a><ul><li><a href="#home" aria-current="page">Главная</a></li><li><a href="#guides">Гайды</a></li><li><a href="#podcast">Подкаст</a></li><li><a href="#faq">Вопросы<span class="faq-tail"> и ответы</span></a></li><li><button type="button" id="menu-cart" aria-label="Корзина" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="cart-count" hidden>1</span></button></li></ul></nav><div id="cart-notice" role="status"></div><main><div class="" data-view="home">
 
 <!-- 1. Первый экран. Обещание -->
 <header class="sec paper hero" id="top">
@@ -1458,7 +1446,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     </details>
     <details class="reveal">
       <summary>Как открыть гайд после заказа?</summary>
-      <div class="answer">После оформления PDF появится в кабинете в разделе «Мои гайды».</div>
+      <div class="answer">После оформления нажми «Скачать гайд».</div>
     </details>
     <details class="reveal">
       <summary>Где слушать подкаст?</summary>
@@ -1471,19 +1459,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   </div>
 </section>
 
-</div><section class="sec" data-view="account" id="account">
- <div class="wide account-inner">
-  <h1>Личный кабинет</h1><p id="account-info"></p>
-  <form class="account-login" hidden>
-   <label>Почта<input type="email" name="email" autocomplete="username" required></label>
-   <label>Пароль<input type="password" name="password" autocomplete="current-password" minlength="8" required></label>
-   <div class="account-actions"><button class="btn" type="submit" value="signin">Войти</button><button class="btn line" type="submit" value="signup">Создать аккаунт</button></div>
-  </form>
-  <p id="account-status" role="status"></p>
-  <h2 id="my-guides-title" hidden>Мои гайды</h2><div id="my-guides" hidden></div>
-  <div class="account-actions"><a class="btn line" href="#guides">К каталогу</a><button type="button" class="btn line" id="account-order" hidden>Вернуться к заказу</button><button type="button" class="btn line" id="account-exit" hidden>Выйти</button></div>
- </div>
-</section></main><footer class="sec">
+</div></main><footer class="sec">
   <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V56C200 20 420 0 720 22s520 52 720 14V80Z"/></svg>
   <div class="wide">
     <span class="logo">Собирай чемодан</span>
@@ -1530,9 +1506,9 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     <div class="success-copy">
       <h3 id="prototype-message">Спасибо за заказ!</h3>
       <p>Желаем самых красочных закатов на острове и ярких впечатлений.</p>
-      <p class="success-delivery" id="order-complete"></p>
+      <p class="success-delivery"><span id="mail-result"></span><br> <strong id="success-email"></strong></p>
       <p class="success-help">Ошибка в адресе или есть вопрос? <a href="mailto:iyuliylis@icloud.com">Напиши нам</a>.</p>
-      <div class="success-actions"><button class="btn" id="success-account" type="button">Мои гайды</button><a id="download-guide" class="btn" href="bali.pdf" download autofocus>Скачать гайд</a></div>
+      <div class="success-actions"><button class="btn" type="submit">На главную</button><a id="download-guide" class="btn" href="bali.pdf" download autofocus>Скачать гайд</a></div>
     </div>
   </form>
 </dialog>
@@ -1549,8 +1525,11 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     <aside class="cart-promo" aria-label="Подарок к заказу" hidden><div class="promo-details"><img class="promo-cover" loading="lazy" src="assets/2e882ba36c76d8d9.webp" width="390" height="585" alt="Обложка новогоднего гайда"><div><div class="promo-heading"><img loading="lazy" src="assets/3c50a631249b3553.webp" width="42" height="42" alt=""><strong>Подарок к заказу</strong></div><h4>Новогоднее путешествие</h4><p>10 маршрутов по России на январские праздники.</p></div></div><p class="promo-deadline">Оформи заказ в течение часа, чтобы получить гайд в подарок. <b id="promo-clock" role="timer" aria-label="До окончания акции"></b></p></aside></div>
     <section class="basket-total"><h3>Итог заказа</h3>
       <dl><div><dt>Товаров в корзине</dt><dd>1</dd></div><div><dt>Общая сумма</dt><dd>2&nbsp;500 ₽</dd></div></dl>
-      <p>Гайд и подарочная обложка по акции появятся в личном кабинете после заказа.</p>
-      <p id="checkout-error" role="alert" hidden></p>
+      <label for="cart-email">Почта</label>
+      <input id="cart-email" required type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="cart-delivery cart-email-error">
+      <p id="cart-email-error" role="alert" hidden></p>
+      <p id="cart-delivery">После оформления PDF можно скачать.</p>
+      <label class="mail-opt"><input type="checkbox">Хочу получать email-рассылку о новых гайдах и акциях</label>
       <button class="btn" id="checkout-preview" type="button" aria-haspopup="dialog">Оформить заказ</button>
     </section>
   </div>
@@ -1618,25 +1597,35 @@ placeMap();
     location.assign(document.querySelector('.site-nav a[href$="#guides"]').href);
     window.scrollTo(0, 0);
   });
-  const error = document.getElementById('checkout-error');
+  const email = document.getElementById('cart-email');
+  const error = document.getElementById('cart-email-error');
   const confirmation = document.getElementById('prototype-notice');
+  function clearEmailError(){
+    email.removeAttribute('aria-invalid');
+    error.hidden = true;
+  }
+  email.addEventListener('input', clearEmailError);
   document.getElementById('checkout-preview').addEventListener('click', async event => {
     const submit=event.currentTarget;
-    error.hidden=true;
-    const guide=Trip.current();
-    if(!guide || guide.status!=='ready'){error.textContent='Гайд пока недоступен. Вернись в каталог.';error.hidden=false;return}
-    if(!Account.signedIn()){
-      cart.close();
-      location.hash='account';
+    if (!email.validity.valid){
+      error.textContent = email.validity.valueMissing ? 'Необходимо ввести электронную почту' : 'Проверьте адрес электронной почты';
+      error.hidden = false;
+      email.setAttribute('aria-invalid','true');
+      email.focus();
       return;
     }
-    const withGift=guide.id==='bali' && expiry>Date.now();
+    clearEmailError();
+    const guide=Trip.current();
+    if(!guide || guide.status!=='ready'){error.textContent='Гайд пока недоступен. Вернись в каталог.';error.hidden=false;return}
+    const address=email.value.trim();
+    const recipient=confirmation.querySelector('#success-email');
     submit.disabled=true;
     submit.textContent='Оформляем…';
     cart.setAttribute('aria-busy','true');
     try {
-      await Account.add(guide,withGift);
-      confirmation.querySelector('#order-complete').textContent=withGift?'Гайд и подарок добавлены в кабинет.':'Гайд добавлен в кабинет.';
+      const result=await Trip.order(guide,address);
+      confirmation.querySelector('#mail-result').textContent=result;
+      recipient.textContent=Trip.configured ? address : '';
       const download=document.querySelector('#download-guide');
       download.href=guide.pdf;
       download.download=guide.id+'.pdf';
@@ -1648,9 +1637,14 @@ placeMap();
     } finally {submit.disabled=false;submit.textContent='Оформить заказ';cart.removeAttribute('aria-busy')}
     if(cart.open)cart.close();
     setAdded(false);
+    email.value = '';
+    cart.querySelector('.mail-opt input').checked = false;
     confirmation.showModal();confirmation.scrollTop=0;
   });
-  document.querySelector('#success-account').onclick=()=>{confirmation.close();location.hash='account';};
+  confirmation.addEventListener('close', () => {
+    location.assign(document.querySelector('.site-brand').href);
+    window.scrollTo(0,0);
+  });
   const menuCart = document.getElementById('menu-cart');
   const count = document.getElementById('cart-count');
   const notice = document.getElementById('cart-notice');
@@ -1681,9 +1675,7 @@ placeMap();
     if (!promo.hidden) ticker = setInterval(paintOffer,1000);
   }
   cart.addEventListener('close', () => clearInterval(ticker));
-  document.querySelector('#account-order').onclick=()=>menuCart.click();
   function renderCart(){
-    document.querySelector('#account-order').hidden=!added;
     Trip.paintCart();
     syncOffer();
     item.hidden = remove.hidden = count.hidden = !added;
@@ -2090,12 +2082,18 @@ preview.onclick=e=>{if(e.target===preview)preview.close()};
 (() => {
   const view=window.visualViewport;
   const cart=document.getElementById('guide-cart');
+  const email=document.getElementById('cart-email');
   if(view){
     const resize=()=>{
       if(!cart.open)return;
       cart.style.setProperty('--cart-top',(view.offsetTop+8)+'px');
       cart.style.setProperty('--cart-height',Math.max(1,view.height-16)+'px');
-
+      if(document.activeElement===email){
+        const field=email.getBoundingClientRect();
+        const dialog=cart.getBoundingClientRect();
+        if(field.bottom>dialog.bottom-16)cart.scrollTop+=field.bottom-dialog.bottom+16;
+        else if(field.top<dialog.top+16)cart.scrollTop+=field.top-dialog.top-16;
+      }
     };
     view.addEventListener('resize',resize);
     view.addEventListener('scroll',resize);
@@ -2110,5 +2108,5 @@ preview.onclick=e=>{if(e.target===preview)preview.close()};
     }
   }).catch(()=>{});
 })();
-</script><script src="account-config.js"></script><script src="account.js"></script></body>
+</script></body>
 </html>
