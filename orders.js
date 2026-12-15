@@ -22,16 +22,16 @@ const Trip = (() => {
     product.querySelector('.guide-price').textContent = price;
     product.querySelector('button').setAttribute('aria-label','Удалить гайд');
     document.querySelector('.basket-total dl div:last-child dd').textContent = price;
-    document.querySelector('#cart-delivery').textContent = configured ? 'Пришлём PDF на эту почту. После оформления его также можно скачать.' : 'Сейчас доступно скачивание PDF. Доставка письмом ещё не подключена.';
+
   }
-  async function order(guide, address) {
+  async function order(guide, address, gift) {
     if (!configured) return 'Гайд готов к скачиванию.';
     if (!navigator.onLine) throw Error('Для отправки письма нужно подключение к интернету.');
     const key = guide.id + ':' + address.toLowerCase();
     if (lastAttempt?.key !== key) lastAttempt = { key, token:crypto.randomUUID() };
     let reply;
     try {
-      const response = await fetch(window.shopEndpoint,{method:'POST',body:new URLSearchParams({email:address,guide:guide.id,request:lastAttempt.token}),signal:AbortSignal.timeout(45000)});
+      const response = await fetch(window.shopEndpoint,{method:'POST',body:new URLSearchParams({contact:address,guide:guide.id,request:lastAttempt.token,gift:gift?"1":"0",action:"notify-order"}),signal:AbortSignal.timeout(45000)});
       reply = await response.json();
     } catch { throw Error('Подтверждение отправки не получено. Проверь почту и повтори попытку.'); }
     if (!reply.ok) throw Error(reply.message || 'Не удалось отправить письмо. Попробуй позже.');
