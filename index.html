@@ -112,8 +112,11 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.4}
 .hero-btn .arrow svg{width:18px;height:18px}
 .hero-btn:hover{transform:translate(-2px,-2px);box-shadow:none}
 .hero-btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.hero-art{position:relative;justify-self:center;width:min(100%,calc(min(70svh,600px) * .557));aspect-ratio:385/691}
+.hero-art{position:relative;justify-self:center;width:min(100%,calc(min(70svh,600px) * .557));aspect-ratio:662 / 1188}
 .hero-walk{position:relative;z-index:2;display:block;width:100%;height:auto;animation:none}
+.hero-art .hero-video{position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;background:transparent}
+.hero-art.is-playing .walk-picture{opacity:0}
+.hero-art.is-playing .hero-video{opacity:1}
 @keyframes stroll{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .hero-ground{position:absolute;z-index:1;left:4%;right:-6%;bottom:-2%;height:7%;border-radius:8px;background:var(--paper-2)}
 .hero-path{position:absolute;z-index:0;left:-60%;right:-40%;bottom:-4%;width:200%;height:14%}
@@ -125,7 +128,7 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.4}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(8deg)}}
 .hero-balloon{position:absolute;z-index:3;width:150px;top:2%;left:-150px;animation:drift 7s ease-in-out infinite alternate}
 .hero-flowers{position:absolute;z-index:0;width:48%;right:-40%;bottom:2%;overflow:visible}
-@media(max-width:899px){.hero-text{text-align:center}.hero .sub,.hero .lead{margin-inline:auto}.hero-art{width:min(56vw,250px)}.hero-balloon{left:-70px;width:90px}}
+@media(max-width:899px){.hero-text{text-align:center}.hero .sub,.hero .lead{margin-inline:auto}.hero-art{width:min(50vw,220px)}.hero-balloon{left:-70px;width:90px}}
 @media(prefers-reduced-motion:reduce){.hero-doodle,.hero-balloon,.hero-btn .arrow,.hero-walk{animation:none}}
 /* кнопка-переход к следующему блоку */
 .go{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;text-decoration:none;color:var(--ink);
@@ -415,7 +418,7 @@ button.btn.soon{font:inherit;font-weight:600;font-size:16px;cursor:pointer}
   .hero{padding-top:48px;padding-bottom:84px}
   .hero .deco,.sec .deco.tl,.sec .deco.tr,.sec .deco.bl,.sec .deco.br{display:none}
   .hero h1{font-size:clamp(32px,9vw,40px)}
-  .hero-art{width:min(62vw,240px)}
+  .hero-art{width:min(50vw,220px)}
   .hero-balloon{left:-58px;width:76px}
   h2{font-size:clamp(28px,8vw,34px)}
   .cards3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-24px;padding:4px 24px 12px;scrollbar-width:none}
@@ -614,7 +617,7 @@ footer .logo{font-family:var(--serif);font-weight:700;font-size:28px}
 .guide-dialog form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .guide-dialog button{cursor:pointer;font:inherit}
 
-#bali-route{width:min(980px,96vw);max-height:92dvh;padding:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);margin:auto}
+:is(#bali-route,#studio-detail){width:min(980px,96vw);max-height:92dvh;padding:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);margin:auto}
 .bali-tools{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;padding:8px 14px;background:var(--paper)}
 .bali-tools button{font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .bali-intro,.bali-preview{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,50px);padding:clamp(18px,4vw,48px);align-items:center}
@@ -748,43 +751,43 @@ dialog.po h3 {padding-right:38px}
 </style>
 
 <style>
-#bali-route{width:min(1190px,calc(100vw - 28px));max-height:calc(100dvh - 20px);color:var(--ink)}
+:is(#bali-route,#studio-detail){width:min(1190px,calc(100vw - 28px));max-height:calc(100dvh - 20px);color:var(--ink)}
 .bali-book{display:grid;grid-template-columns:minmax(155px,.7fr) minmax(0,2.1fr);background:var(--card)}
 .bali-jacket{display:grid;place-items:center;padding:26px;background:#e4efe9}
-#bali-route .bali-jacket img{display:block;width:min(100%,210px);height:auto;border-radius:8px;box-shadow:4px 5px 0 #b2c9bd}
+:is(#bali-route,#studio-detail) .bali-jacket img{display:block;width:min(100%,210px);height:auto;border-radius:8px;box-shadow:4px 5px 0 #b2c9bd}
 .bali-copy{padding:clamp(18px,3vw,40px);position:relative}
-#bali-route .bali-copy h2{font-size:clamp(26px,3.4vw,44px);line-height:1.07;margin:0 24px 12px 0}
-#bali-route .bali-copy .kicker{margin:0 48px 9px 0}
-#bali-route .bali-vibe{font-size:16px;line-height:1.4;color:var(--muted);margin-bottom:18px}
+:is(#bali-route,#studio-detail) .bali-copy h2{font-size:clamp(26px,3.4vw,44px);line-height:1.07;margin:0 24px 12px 0}
+:is(#bali-route,#studio-detail) .bali-copy .kicker{margin:0 48px 9px 0}
+:is(#bali-route,#studio-detail) .bali-vibe{font-size:16px;line-height:1.4;color:var(--muted);margin-bottom:18px}
 .bali-tabs{display:flex;flex-wrap:wrap;gap:5px}
-#bali-route .bali-tabs button{padding:7px 12px;min-height:44px;border-radius:8px;border:1px solid var(--ink);color:var(--ink);background:var(--card);font:600 15px var(--sans)}
-#bali-route .bali-tabs button[aria-pressed=true]{color:var(--card);background:var(--ink)}
+:is(#bali-route,#studio-detail) .bali-tabs button{padding:7px 12px;min-height:44px;border-radius:8px;border:1px solid var(--ink);color:var(--ink);background:var(--card);font:600 15px var(--sans)}
+:is(#bali-route,#studio-detail) .bali-tabs button[aria-pressed=true]{color:var(--card);background:var(--ink)}
 .bali-panel{padding:16px;margin:10px 0 16px;background:var(--butter);border-radius:8px;min-height:145px}
 .bali-panel h3{font-size:clamp(20px,2.1vw,27px);margin:0 0 6px}
-#bali-route .bali-panel p{font-size:16px;line-height:1.4;margin:6px 0 0}
+:is(#bali-route,#studio-detail) .bali-panel p{font-size:16px;line-height:1.4;margin:6px 0 0}
 .bali-panel ul{padding-left:18px;display:grid;grid-template-columns:1fr 1fr;gap:4px 23px;font-size:15px;line-height:1.3}
 .bali-order{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
-#bali-route .bali-order {--order-control-height:44px}
-#bali-route .bali-order :is(del,.guide-price,button) {
+:is(#bali-route,#studio-detail) .bali-order {--order-control-height:44px}
+:is(#bali-route,#studio-detail) .bali-order :is(del,.guide-price,button) {
   display:inline-flex;align-items:center;justify-content:center;
   min-height:var(--order-control-height);padding-block:0;line-height:1.2;
 }
-#bali-route .bali-order button {font:600 16px/1.2 var(--sans);padding-inline:20px}
+:is(#bali-route,#studio-detail) .bali-order button {font:600 16px/1.2 var(--sans);padding-inline:20px}
 @media(max-width:650px){
  .bali-book{display:block}.bali-jacket{display:none}.bali-copy{padding:16px}
- #bali-route .bali-copy h2{margin-right:28px}.bali-panel{min-height:0;padding:13px}
- #bali-route .bali-tabs button{flex:1 0 auto;padding:6px;font-size:14px}
+ :is(#bali-route,#studio-detail) .bali-copy h2{margin-right:28px}.bali-panel{min-height:0;padding:13px}
+ :is(#bali-route,#studio-detail) .bali-tabs button{flex:1 0 auto;padding:6px;font-size:14px}
  .bali-panel ul{gap:5px 16px;font-size:14px}
 }
 
 @media (min-width:900px) and (min-height:660px) {
-  #bali-route .bali-book {min-height:min(80dvh,780px)}
-  #bali-route .bali-copy {display:flex;flex-direction:column;justify-content:center;padding-block:clamp(28px,5dvh,60px)}
-  #bali-route .bali-jacket img {width:min(100%,246px)}
-  #bali-route .bali-panel {padding:clamp(16px,2.5dvh,28px);margin-block:14px 22px}
-  #bali-route .bali-order {margin-top:clamp(0px,1.4dvh,16px)}
+  :is(#bali-route,#studio-detail) .bali-book {min-height:min(80dvh,780px)}
+  :is(#bali-route,#studio-detail) .bali-copy {display:flex;flex-direction:column;justify-content:center;padding-block:clamp(28px,5dvh,60px)}
+  :is(#bali-route,#studio-detail) .bali-jacket img {width:min(100%,246px)}
+  :is(#bali-route,#studio-detail) .bali-panel {padding:clamp(16px,2.5dvh,28px);margin-block:14px 22px}
+  :is(#bali-route,#studio-detail) .bali-order {margin-top:clamp(0px,1.4dvh,16px)}
 }
-@media(max-height:530px){.bali-copy{padding:12px 16px}#bali-route .bali-vibe{display:none}.bali-panel{min-height:0;margin:6px 0}.bali-jacket img{max-height:55dvh;object-fit:contain}}
+@media(max-height:530px){.bali-copy{padding:12px 16px}:is(#bali-route,#studio-detail) .bali-vibe{display:none}.bali-panel{min-height:0;margin:6px 0}.bali-jacket img{max-height:55dvh;object-fit:contain}}
 </style><style>
 .hero-btn,.sg-btn,.btn,.pl,.quiz-opt,.quiz-again,.quiz-back,.filters button,.bali-tabs button,.cart-back {
   display:inline-flex;align-items:center;justify-content:center;text-align:center;
@@ -876,7 +879,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   #top h1 {font-size:clamp(27px,min(8vw,5.4svh),40px);margin:0 auto 8px;line-height:1.05}
   #top .lead {font-size:1rem;line-height:1.32;margin-inline:auto}
   #top .hero-btn {margin-top:12px;min-height:44px;padding:8px 16px}
-  #top .hero-art {height:86%;width:auto;max-height:min(65vw,400px);aspect-ratio:385/691;margin:0}
+  #top .hero-art {height:86%;width:auto;max-height:min(65vw,400px);aspect-ratio:662 / 1188;margin:0}
   #two-steps > .wave {height:22px;top:-21px}
 }
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse) and (max-width:950px) {
@@ -955,16 +958,16 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   #guides .guide-rail {-webkit-tap-highlight-color:transparent}
   #guides .guide-rail:focus {outline:none}
   #guides .guide-region:has(.guide-rail:focus-visible) > h2 {text-decoration:underline;text-underline-offset:.18em}
-  #bali-route .bali-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
-  #bali-route .bali-tabs button {min-width:0;min-height:44px;width:100%}
+  :is(#bali-route,#studio-detail) .bali-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+  :is(#bali-route,#studio-detail) .bali-tabs button {min-width:0;min-height:44px;width:100%}
 }
 </style><style>
-#guides, #bali-route {
+#guides, :is(#bali-route,#studio-detail) {
   --guide-accent: var(--pink-d);
   --guide-accent-dark: #ad392e;
   --guide-tint: #fff5eb;
 }
-#guides .filters button, #bali-route .bali-tabs button {
+#guides .filters button, :is(#bali-route,#studio-detail) .bali-tabs button {
   background: var(--guide-tint);
   color: var(--ink);
   border: 1.5px solid var(--ink);
@@ -973,8 +976,8 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   min-height: 44px;
   box-shadow: none;
 }
-#guides .filters button[aria-pressed="true"], #bali-route .bali-tabs button[aria-pressed="true"],
-#guides .guide-cart, #bali-route #bali-buy {
+#guides .filters button[aria-pressed="true"], :is(#bali-route,#studio-detail) .bali-tabs button[aria-pressed="true"],
+#guides .guide-cart, :is(#bali-route,#studio-detail) #bali-buy {
   color: var(--card);
   background: var(--guide-accent);
   border: 1.5px solid var(--ink);
@@ -983,8 +986,8 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
   box-shadow: none;
 }
 @media (hover:hover) {
-  #guides .filters button[aria-pressed="false"]:hover, #bali-route .bali-tabs button[aria-pressed="false"]:hover {background:#f8dbcb}
-  #guides .guide-cart:hover, #bali-route #bali-buy:hover {background:var(--guide-accent-dark)}
+  #guides .filters button[aria-pressed="false"]:hover, :is(#bali-route,#studio-detail) .bali-tabs button[aria-pressed="false"]:hover {background:#f8dbcb}
+  #guides .guide-cart:hover, :is(#bali-route,#studio-detail) #bali-buy:hover {background:var(--guide-accent-dark)}
 }
 </style><style>
 #prototype-notice{width:min(920px,calc(100vw - 32px));max-width:100%;max-height:calc(100dvh - 28px);border:2px solid var(--ink);border-radius:12px;overscroll-behavior:contain}
@@ -1023,28 +1026,28 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  #prototype-notice .btn{width:100%}
 }
 </style><style>
-#bali-route{scrollbar-gutter:stable}
-#bali-route .bali-copy{min-width:0}
-#bali-route .bali-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
-#bali-route .bali-tabs button{width:100%;min-width:0;box-sizing:border-box}
-#bali-route .bali-jacket{min-width:0}
-#bali-route .bali-jacket [hidden]{display:none}
-#bali-route .route-photos{width:min(100%,38dvh);display:grid;gap:8px}
-#bali-route .route-photos img{width:100%;height:auto;max-height:none;box-shadow:none}
+:is(#bali-route,#studio-detail){scrollbar-gutter:stable}
+:is(#bali-route,#studio-detail) .bali-copy{min-width:0}
+:is(#bali-route,#studio-detail) .bali-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+:is(#bali-route,#studio-detail) .bali-tabs button{width:100%;min-width:0;box-sizing:border-box}
+:is(#bali-route,#studio-detail) .bali-jacket{min-width:0}
+:is(#bali-route,#studio-detail) .bali-jacket [hidden]{display:none}
+:is(#bali-route,#studio-detail) .route-photos{width:min(100%,38dvh);display:grid;gap:8px}
+:is(#bali-route,#studio-detail) .route-photos img{width:100%;height:auto;max-height:none;box-shadow:none}
 @media(max-width:650px){
- #bali-route .bali-jacket:has(.route-photos:not([hidden])){display:block;padding:8px}
- #bali-route .route-photos{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#bali-route,#studio-detail) .bali-jacket:has(.route-photos:not([hidden])){display:block;padding:8px}
+ :is(#bali-route,#studio-detail) .route-photos{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .route-photos img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:5px}
 @media(max-width:700px){
- #bali-route .bali-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- #bali-route .route-photos{gap:4px}
+ :is(#bali-route,#studio-detail) .bali-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#bali-route,#studio-detail) .route-photos{gap:4px}
 }
 @media(max-width:650px){
- #bali-route{scrollbar-gutter:auto}
- #bali-route .bali-book{display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 26px)}
- #bali-route .bali-copy{overflow:auto;min-height:0;padding:16px 15px 0;scrollbar-gutter:stable}
- #bali-route .bali-order{position:sticky;bottom:0;padding:8px 0;background:var(--card);margin:0}
+ :is(#bali-route,#studio-detail){scrollbar-gutter:auto}
+ :is(#bali-route,#studio-detail) .bali-book{display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 26px)}
+ :is(#bali-route,#studio-detail) .bali-copy{overflow:auto;min-height:0;padding:16px 15px 0;scrollbar-gutter:stable}
+ :is(#bali-route,#studio-detail) .bali-order{position:sticky;bottom:0;padding:8px 0;background:var(--card);margin:0}
 }
 </style><style>
 .postcard-plane,.postcard-compass{position:absolute;height:auto;pointer-events:none}
@@ -1054,102 +1057,102 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
 @media(max-width:680px){.postcard-plane{width:min(21%,90px);left:6%;top:14%}.postcard-compass{width:min(14%,55px);right:9%;bottom:8%}}
 </style><style>
 @media(min-width:651px){
- #bali-route .bali-book{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
- #bali-route .bali-jacket{padding:clamp(12px,1.8vw,22px)}
- #bali-route .bali-jacket .destination-cover{width:min(90%,40dvh,350px)}
- #bali-route .route-photos{width:100%;gap:8px}
- #bali-route .route-photos img{height:auto;aspect-ratio:16/9;object-fit:cover}
- #bali-route .bali-copy{padding-inline:clamp(16px,2.2vw,32px)}
+ :is(#bali-route,#studio-detail) .bali-book{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+ :is(#bali-route,#studio-detail) .bali-jacket{padding:clamp(12px,1.8vw,22px)}
+ :is(#bali-route,#studio-detail) .bali-jacket .destination-cover{width:min(90%,40dvh,350px)}
+ :is(#bali-route,#studio-detail) .route-photos{width:100%;gap:8px}
+ :is(#bali-route,#studio-detail) .route-photos img{height:auto;aspect-ratio:16/9;object-fit:cover}
+ :is(#bali-route,#studio-detail) .bali-copy{padding-inline:clamp(16px,2.2vw,32px)}
 }
-@media(min-width:651px) and (max-width:880px){#bali-route .bali-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:651px) and (max-width:880px){:is(#bali-route,#studio-detail) .bali-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><style>
-#bali-route,#bali-route:focus-visible{outline:none;box-shadow:none}
-#bali-route .bali-contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:baseline;gap:8px 18px;list-style:none;padding:0;margin:0;text-align:left}
-#bali-route .bali-contents li{position:relative;margin:0;padding:0 0 0 14px;line-height:1.35}
-#bali-route .bali-contents li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;background:currentColor;border-radius:50%}
-@media(max-width:440px),(min-width:651px) and (max-width:780px){#bali-route .bali-contents{grid-template-columns:1fr}}
+:is(#bali-route,#studio-detail),:is(#bali-route,#studio-detail):focus-visible{outline:none;box-shadow:none}
+:is(#bali-route,#studio-detail) .bali-contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:baseline;gap:8px 18px;list-style:none;padding:0;margin:0;text-align:left}
+:is(#bali-route,#studio-detail) .bali-contents li{position:relative;margin:0;padding:0 0 0 14px;line-height:1.35}
+:is(#bali-route,#studio-detail) .bali-contents li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;background:currentColor;border-radius:50%}
+@media(max-width:440px),(min-width:651px) and (max-width:780px){:is(#bali-route,#studio-detail) .bali-contents{grid-template-columns:1fr}}
 </style><style>
 .bali-panel-stack { display: contents }
 @media (max-width:699px), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:950px) {
   #prototype-notice .success-cover { display:none }
   #prototype-notice .postcard-plane { width:min(41%,155px); left:8%; top:50%; transform:translateY(-50%) rotate(-8deg) }
   #prototype-notice .postcard-compass { width:min(23%,86px); right:17%; top:50%; bottom:auto; transform:translateY(-50%) rotate(12deg) }
-  #bali-route .bali-book > .bali-jacket { display:none!important }
-  #bali-route .bali-panel-stack { display:grid; grid-template-columns:minmax(0,1fr) }
-  #bali-route .bali-panel-stack > .bali-panel { grid-area:1/1; align-self:stretch }
-  #bali-route .bali-panel-stack > .bali-panel[hidden] { display:block!important; visibility:hidden; pointer-events:none }
+  :is(#bali-route,#studio-detail) .bali-book > .bali-jacket { display:none!important }
+  :is(#bali-route,#studio-detail) .bali-panel-stack { display:grid; grid-template-columns:minmax(0,1fr) }
+  :is(#bali-route,#studio-detail) .bali-panel-stack > .bali-panel { grid-area:1/1; align-self:stretch }
+  :is(#bali-route,#studio-detail) .bali-panel-stack > .bali-panel[hidden] { display:block!important; visibility:hidden; pointer-events:none }
   #guides .guide-rail { padding-bottom:18px }
 }
 </style><style>.hero .reveal{opacity:1;transform:none;transition:none}
-#prototype-notice,#bali-route{position:fixed;inset:0;margin:auto;box-sizing:border-box}
+#prototype-notice,:is(#bali-route,#studio-detail){position:fixed;inset:0;margin:auto;box-sizing:border-box}
 #prototype-notice .success-copy{text-align:center}
 #prototype-notice .btn{margin-inline:auto}
-#bali-route .bali-panel-stack{display:grid;grid-template-columns:minmax(0,1fr)}
-#bali-route .bali-panel-stack>.bali-panel{grid-area:1/1;align-self:stretch}
-#bali-route .bali-panel-stack>.bali-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
-#bali-route .bali-book>.bali-jacket{display:grid!important;grid-template-columns:100%;padding:12px;background:#fff6e9;position:relative}
-#bali-route .bali-jacket>.route-photos{position:absolute;width:calc(100% - 24px);top:50%;left:12px;transform:translateY(-50%)}
-#bali-route .atlas-wrap{width:100%;min-width:0;background:#fff6e9;border-radius:8px}
+:is(#bali-route,#studio-detail) .bali-panel-stack{display:grid;grid-template-columns:minmax(0,1fr)}
+:is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel{grid-area:1/1;align-self:stretch}
+:is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+:is(#bali-route,#studio-detail) .bali-book>.bali-jacket{display:grid!important;grid-template-columns:100%;padding:12px;background:#fff6e9;position:relative}
+:is(#bali-route,#studio-detail) .bali-jacket>.route-photos{position:absolute;width:calc(100% - 24px);top:50%;left:12px;transform:translateY(-50%)}
+:is(#bali-route,#studio-detail) .atlas-wrap{width:100%;min-width:0;background:#fff6e9;border-radius:8px}
 .atlas{position:relative;aspect-ratio:5/4}
-#bali-route .atlas img{width:100%;height:auto;max-height:none;display:block;box-shadow:none;border-radius:8px}
-#bali-route .spot{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;box-shadow:none;border-radius:50%;cursor:help;touch-action:manipulation}
-#bali-route .spot:focus-visible{outline:2px solid #ac3929}
+:is(#bali-route,#studio-detail) .atlas img{width:100%;height:auto;max-height:none;display:block;box-shadow:none;border-radius:8px}
+:is(#bali-route,#studio-detail) .spot{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;box-shadow:none;border-radius:50%;cursor:help;touch-action:manipulation}
+:is(#bali-route,#studio-detail) .spot:focus-visible{outline:2px solid #ac3929}
 .atlas-note{text-align:center;font:600 14px/1.5 var(--sans);padding:4px 0 8px;color:#974338}
 .atlas-note small{font:400 10px/1.2 var(--sans);color:#75655a}
 .tiny{position:absolute;z-index:5;pointer-events:none;border:1px solid #49372b;border-radius:9px;padding:9px 12px;width:min(214px,80%);background:#fffdf6;color:#35271f;box-shadow:0 4px 12px #44200020;font:14px/1.35 var(--sans)}
 .tiny b{display:block;color:#a33729;font-size:15px;margin-bottom:3px}
-#bali-route .bali-tabs button{padding-inline:3px}
+:is(#bali-route,#studio-detail) .bali-tabs button{padding-inline:3px}
 @media(min-width:761px){
- #bali-route .bali-book{min-height:min(80dvh,780px);grid-template-columns:46% 54%}
- #bali-route .bali-copy{align-self:center}
- #bali-route .bali-jacket>.route-photos{max-height:100%;grid-template-rows:repeat(2,minmax(0,1fr))}
- #bali-route .route-photos img{max-height:100%;object-fit:cover}
- #bali-route .bali-jacket:has(.route-photos:not([hidden])){background:#e4efe9}
+ :is(#bali-route,#studio-detail) .bali-book{min-height:min(80dvh,780px);grid-template-columns:46% 54%}
+ :is(#bali-route,#studio-detail) .bali-copy{align-self:center}
+ :is(#bali-route,#studio-detail) .bali-jacket>.route-photos{max-height:100%;grid-template-rows:repeat(2,minmax(0,1fr))}
+ :is(#bali-route,#studio-detail) .route-photos img{max-height:100%;object-fit:cover}
+ :is(#bali-route,#studio-detail) .bali-jacket:has(.route-photos:not([hidden])){background:#e4efe9}
 }
 @media(max-width:760px){
- #bali-route .bali-book>.bali-jacket{display:none!important}
- #bali-route .bali-book{display:block;min-height:0;max-height:none}
- #bali-route .bali-copy{overflow:visible;padding:16px 13px 0}
- #bali-route .atlas-wrap{max-width:430px;margin:0 auto 12px;border:1px solid #eadbc6}
- #bali-route .bali-order{position:sticky;bottom:0;padding:8px 0;background:var(--card);margin:0;z-index:8}
- #bali-route .bali-copy>form{position:sticky;top:0;z-index:9;height:0}
- #bali-route .dialog-close{right:0;top:0}
- #bali-route .bali-vibe{margin-bottom:10px;font-size:14px}
- #bali-route .bali-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- #bali-route .bali-copy h2{margin-right:30px}
- #bali-route .bali-tabs button{min-height:44px}
- #bali-route .bali-order{gap:7px}
- #bali-route #bali-buy{padding-inline:10px}
+ :is(#bali-route,#studio-detail) .bali-book>.bali-jacket{display:none!important}
+ :is(#bali-route,#studio-detail) .bali-book{display:block;min-height:0;max-height:none}
+ :is(#bali-route,#studio-detail) .bali-copy{overflow:visible;padding:16px 13px 0}
+ :is(#bali-route,#studio-detail) .atlas-wrap{max-width:430px;margin:0 auto 12px;border:1px solid #eadbc6}
+ :is(#bali-route,#studio-detail) .bali-order{position:sticky;bottom:0;padding:8px 0;background:var(--card);margin:0;z-index:8}
+ :is(#bali-route,#studio-detail) .bali-copy>form{position:sticky;top:0;z-index:9;height:0}
+ :is(#bali-route,#studio-detail) .dialog-close{right:0;top:0}
+ :is(#bali-route,#studio-detail) .bali-vibe{margin-bottom:10px;font-size:14px}
+ :is(#bali-route,#studio-detail) .bali-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#bali-route,#studio-detail) .bali-copy h2{margin-right:30px}
+ :is(#bali-route,#studio-detail) .bali-tabs button{min-height:44px}
+ :is(#bali-route,#studio-detail) .bali-order{gap:7px}
+ :is(#bali-route,#studio-detail) #bali-buy{padding-inline:10px}
 }
 @media(min-width:761px){
- #bali-route .bali-book{position:relative}
- #bali-route .bali-copy{position:static}
- #bali-route .bali-jacket{align-self:stretch}
+ :is(#bali-route,#studio-detail) .bali-book{position:relative}
+ :is(#bali-route,#studio-detail) .bali-copy{position:static}
+ :is(#bali-route,#studio-detail) .bali-jacket{align-self:stretch}
 }
 @media(max-width:760px){
- #bali-route{max-width:calc(100vw - 20px);width:calc(100vw - 20px)}
- #bali-route .bali-copy>form{top:3px}
- #bali-route .bali-copy .kicker{margin-bottom:5px}
- #bali-route .bali-panel{padding:10px 12px}
- #bali-route .bali-contents{row-gap:3px}
- #bali-route .bali-tabs button{font-size:14px}
- #bali-route .atlas-note{font-size:12px;padding:0 0 4px}
- #bali-route .bali-order{justify-content:center}
+ :is(#bali-route,#studio-detail){max-width:calc(100vw - 20px);width:calc(100vw - 20px)}
+ :is(#bali-route,#studio-detail) .bali-copy>form{top:3px}
+ :is(#bali-route,#studio-detail) .bali-copy .kicker{margin-bottom:5px}
+ :is(#bali-route,#studio-detail) .bali-panel{padding:10px 12px}
+ :is(#bali-route,#studio-detail) .bali-contents{row-gap:3px}
+ :is(#bali-route,#studio-detail) .bali-tabs button{font-size:14px}
+ :is(#bali-route,#studio-detail) .atlas-note{font-size:12px;padding:0 0 4px}
+ :is(#bali-route,#studio-detail) .bali-order{justify-content:center}
 }
 </style><style>
-#bali-route .bali-panel-stack>.bali-panel,
-#bali-route .bali-panel-stack>.bali-panel[hidden]{
+:is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel,
+:is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel[hidden]{
  display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;text-align:left;
  padding:clamp(14px,1.65vw,24px);min-height:0;gap:7px;
 }
-#bali-route .bali-panel :is(ul,p,h3){margin:0;padding:0}
-#bali-route .bali-panel p{text-wrap:pretty;line-height:1.45}
-#bali-route .bali-panel h3{text-wrap:balance;line-height:1.1}
-#bali-route .bali-panel .bali-contents{align-items:baseline;gap:8px 14px;grid-template-columns:1.1fr 1fr}
-#bali-route .bali-panel .bali-contents li{padding-left:14px}
-#bali-route .bali-panel-stack{container-type:inline-size}
+:is(#bali-route,#studio-detail) .bali-panel :is(ul,p,h3){margin:0;padding:0}
+:is(#bali-route,#studio-detail) .bali-panel p{text-wrap:pretty;line-height:1.45}
+:is(#bali-route,#studio-detail) .bali-panel h3{text-wrap:balance;line-height:1.1}
+:is(#bali-route,#studio-detail) .bali-panel .bali-contents{align-items:baseline;gap:8px 14px;grid-template-columns:1.1fr 1fr}
+:is(#bali-route,#studio-detail) .bali-panel .bali-contents li{padding-left:14px}
+:is(#bali-route,#studio-detail) .bali-panel-stack{container-type:inline-size}
 @container(max-width:455px){
- #bali-route .bali-panel .bali-contents{grid-template-columns:1fr;row-gap:4px}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents{grid-template-columns:1fr;row-gap:4px}
 }
 #two-steps .steps-spread{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:20px 6%;align-content:center;align-items:stretch;padding:clamp(24px,4vw,56px)}
 #two-steps h2{grid-area:1/1;max-width:none;padding:0;font-size:clamp(27px,3.55vw,47px);line-height:1.11;text-align:left}
@@ -1169,9 +1172,9 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  #two-steps .step-note p{font-size:15px}
 }
 @media(min-width:761px) and (max-width:930px){
- #bali-route .bali-contents{font-size:14px}
+ :is(#bali-route,#studio-detail) .bali-contents{font-size:14px}
 }
-#bali-route .spot:hover,#bali-route .spot:focus-visible{background:rgb(200 80 38 / .065)}
+:is(#bali-route,#studio-detail) .spot:hover,:is(#bali-route,#studio-detail) .spot:focus-visible{background:rgb(200 80 38 / .065)}
 </style><style>#two-steps .step-note p{font-size:clamp(13px,3.98cqi,18px);line-height:1.4;text-wrap:wrap}
 @media(min-width:681px) and (max-width:950px){
  #two-steps .steps-spread{grid-template-columns:1fr 30%;padding:23px;column-gap:4%}
@@ -1188,32 +1191,32 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  #two-steps .step-note{padding-inline:9px}
 }
 @media(max-width:760px){
- #bali-route .bali-order{position:static;padding:0 0 12px}
- #bali-route .bali-copy{padding:12px 10px 0}
- #bali-route .bali-copy h2{font-size:clamp(20px,5.9vw,25px);margin:0 35px 7px 0}
- #bali-route .bali-copy .kicker{font-size:11px}
- #bali-route .bali-vibe{font-size:13px;margin:0 0 8px;line-height:1.3}
- #bali-route .atlas-wrap{max-width:min(100%,40svh,385px);margin:0 auto 8px}
- #bali-route .tiny{max-height:calc(100% - 4px);width:min(230px,95%);font-size:13px;line-height:1.25;padding:7px 9px;overflow:auto;overflow-wrap:anywhere}
- #bali-route .tiny b{font-size:14px}
- #bali-route .bali-tabs{gap:4px}
- #bali-route .bali-panel-stack>.bali-panel,#bali-route .bali-panel-stack>.bali-panel[hidden]{padding:10px;margin:8px 0 10px;gap:4px}
- #bali-route .bali-panel .bali-contents{font-size:14px;row-gap:3px}
- #bali-route .bali-panel h3{font-size:18px}
- #bali-route .bali-panel p{font-size:14px;line-height:1.35}
- #bali-route .bali-copy>form{position:relative;top:0}
- #bali-route .dialog-close{right:-4px;top:-5px}
+ :is(#bali-route,#studio-detail) .bali-order{position:static;padding:0 0 12px}
+ :is(#bali-route,#studio-detail) .bali-copy{padding:12px 10px 0}
+ :is(#bali-route,#studio-detail) .bali-copy h2{font-size:clamp(20px,5.9vw,25px);margin:0 35px 7px 0}
+ :is(#bali-route,#studio-detail) .bali-copy .kicker{font-size:11px}
+ :is(#bali-route,#studio-detail) .bali-vibe{font-size:13px;margin:0 0 8px;line-height:1.3}
+ :is(#bali-route,#studio-detail) .atlas-wrap{max-width:min(100%,40svh,385px);margin:0 auto 8px}
+ :is(#bali-route,#studio-detail) .tiny{max-height:calc(100% - 4px);width:min(230px,95%);font-size:13px;line-height:1.25;padding:7px 9px;overflow:auto;overflow-wrap:anywhere}
+ :is(#bali-route,#studio-detail) .tiny b{font-size:14px}
+ :is(#bali-route,#studio-detail) .bali-tabs{gap:4px}
+ :is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel,:is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel[hidden]{padding:10px;margin:8px 0 10px;gap:4px}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents{font-size:14px;row-gap:3px}
+ :is(#bali-route,#studio-detail) .bali-panel h3{font-size:18px}
+ :is(#bali-route,#studio-detail) .bali-panel p{font-size:14px;line-height:1.35}
+ :is(#bali-route,#studio-detail) .bali-copy>form{position:relative;top:0}
+ :is(#bali-route,#studio-detail) .dialog-close{right:-4px;top:-5px}
 }
 @media(max-width:760px) and (max-height:779px){
- #bali-route .bali-vibe{display:none}
- #bali-route .atlas-wrap{max-width:min(100%,36svh);min-width:min(100%,225px)}
- #bali-route .bali-panel .bali-contents{grid-template-columns:1.1fr 1fr;gap:4px 6px;font-size:13px;overflow-wrap:anywhere}
- #bali-route .bali-panel .bali-contents li{padding-left:9px}
- #bali-route .bali-tabs button{min-height:37px;font-size:13px}
+ :is(#bali-route,#studio-detail) .bali-vibe{display:none}
+ :is(#bali-route,#studio-detail) .atlas-wrap{max-width:min(100%,36svh);min-width:min(100%,225px)}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents{grid-template-columns:1.1fr 1fr;gap:4px 6px;font-size:13px;overflow-wrap:anywhere}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents li{padding-left:9px}
+ :is(#bali-route,#studio-detail) .bali-tabs button{min-height:37px;font-size:13px}
 }
 @media(max-width:370px) and (max-height:779px){
- #bali-route .bali-panel .bali-contents{grid-template-columns:1fr;row-gap:1px}
- #bali-route .bali-panel .bali-contents li{line-height:1.25}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents{grid-template-columns:1fr;row-gap:1px}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents li{line-height:1.25}
 }
 @media(max-width:350px){
  #two-steps{padding-inline:4px}
@@ -1222,16 +1225,16 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  #two-steps .step-note p{font-size:12px;letter-spacing:-.03em}
 }
 @media(max-width:760px) and (max-height:680px){
- #bali-route .bali-panel h3{font-size:16px;line-height:1.08}
- #bali-route .bali-panel p{font-size:13px;line-height:1.24}
- #bali-route .bali-panel-stack>.bali-panel,#bali-route .bali-panel-stack>.bali-panel[hidden]{padding:7px 8px;margin:6px 0}
- #bali-route .bali-copy{padding:9px 8px 0}
- #bali-route .bali-copy .kicker{display:none}
- #bali-route .bali-order{padding-bottom:7px}
- #bali-route .atlas-wrap{min-width:min(100%,210px);margin-bottom:5px}
- #bali-route .bali-panel .bali-contents{font-size:12.5px;line-height:1.25}
- #bali-route .bali-panel .bali-contents li{line-height:1.22}
- #bali-route .tiny{font-size:12px;line-height:1.2}
+ :is(#bali-route,#studio-detail) .bali-panel h3{font-size:16px;line-height:1.08}
+ :is(#bali-route,#studio-detail) .bali-panel p{font-size:13px;line-height:1.24}
+ :is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel,:is(#bali-route,#studio-detail) .bali-panel-stack>.bali-panel[hidden]{padding:7px 8px;margin:6px 0}
+ :is(#bali-route,#studio-detail) .bali-copy{padding:9px 8px 0}
+ :is(#bali-route,#studio-detail) .bali-copy .kicker{display:none}
+ :is(#bali-route,#studio-detail) .bali-order{padding-bottom:7px}
+ :is(#bali-route,#studio-detail) .atlas-wrap{min-width:min(100%,210px);margin-bottom:5px}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents{font-size:12.5px;line-height:1.25}
+ :is(#bali-route,#studio-detail) .bali-panel .bali-contents li{line-height:1.22}
+ :is(#bali-route,#studio-detail) .tiny{font-size:12px;line-height:1.2}
 }
 </style><style>
 .steps-photo img,.postcard-plane{filter:url(#matte)}
@@ -1250,8 +1253,8 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
 @media(max-width:899px){.hero-art .d1{display:none}.hero-art .hero-balloon{top:-5%}} .hero-balloon,.hero .deco,.steps-photo img{filter:url(#matte)}</style><meta name="theme-color" content="#f9f2e6"><script src="settings.js"></script><script src="catalog-seed.js"></script><script src="orders.js"></script>
 <style>.platforms a,.ep-listen,.success-actions a{text-decoration:none}.success-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.success-actions>*{flex:1 1 125px}.guide-region:has(.guide-rail:empty){display:none}#catalog-buy[hidden]{display:none}.success-actions .btn{white-space:normal}#catalog-note{font-size:.9em}</style><style>
 @media (max-width:760px), (pointer:coarse) {
-  #bali-route .bali-book { display:block }
-  #bali-route .bali-book > .bali-jacket, #nextGuide form > img { display:none!important }
+  :is(#bali-route,#studio-detail) .bali-book { display:block }
+  :is(#bali-route,#studio-detail) .bali-book > .bali-jacket, #nextGuide form > img { display:none!important }
   #guide-cart #cart-email { font-size:16px }
   #guide-cart[open] {
     box-sizing:border-box;
@@ -1302,7 +1305,43 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     transition:opacity .48s ease;
   }
 }
-</style></head>
+</style>
+<style id="mobile-checkout-fixes">
+.basket-total #checkout-preview{margin-top:28px!important}
+#guide-cart .basket-grid>*{min-width:0}
+#guide-cart #cart-email{box-sizing:border-box;max-width:100%;min-width:0}
+@media(max-width:760px),(pointer:coarse){
+ #guide-cart[open]{width:calc(var(--cart-layout-width,100vw) - 24px);max-width:calc(var(--cart-layout-width,100vw) - 24px);min-width:0;left:0;right:0;box-sizing:border-box;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #guide-cart .basket-total{width:100%;min-width:0;margin:0;padding:16px}
+ #guide-cart .basket-total input{font-size:16px!important;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ #guide-cart .basket-grid{width:100%;min-width:0}
+ #guide-cart .basket-product h3,#guide-cart #cart-delivery{overflow-wrap:anywhere}
+}
+@media(max-width:699px){
+ #world,#world *{animation:none!important;transition:none!important}
+ #world .sg-stage,#world .sg-gallery,#world .sg-grid,#world .sg-item,#world .sg-content,#world .sg-title,#world .sg-desc,#world .sg-btn{transform:none!important;opacity:1!important;visibility:visible!important}
+ #world .sg-content{pointer-events:auto!important}
+ #world .sg-tag{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:clamp(9px,2.7vw,12px);line-height:1.05}
+ #podcast{padding:12px 14px 18px;min-height:0}
+ #podcast>.col,#podcast .cards3{width:100%;max-width:460px;margin-inline:auto}
+ #podcast>.wave{height:12px}
+ #podcast h1{font-size:28px;line-height:1.05;margin:0 0 7px}
+ #podcast>.col>p:not(.pl-title){font-size:12px;line-height:1.35;margin:0 0 9px}
+ #podcast .pl-title{font-size:10px;line-height:1.2;letter-spacing:.07em;margin:0 0 5px}
+ #podcast .platforms{margin:0 0 10px;gap:6px}
+ #podcast .pl{font-size:13px;min-height:36px;padding:4px 10px;gap:7px}
+ #podcast .pl-ic,#podcast .pl-ic img{width:24px;height:24px}
+ #podcast .cards3{gap:8px;display:grid;grid-template-columns:1fr}
+ #podcast .ep{padding:8px;gap:4px 10px;grid-template-columns:68px minmax(0,1fr);grid-template-rows:auto auto;min-height:0}
+ #podcast .ep figure{grid-column:1;grid-row:1/3;align-self:center;min-width:0}
+ #podcast .ep .ph{height:50px;min-height:0;aspect-ratio:4/3;width:100%}
+ #podcast .ep .ph .episode-cover,#podcast .ep .ph .episode-cover img{height:50px!important;width:100%;object-fit:cover!important;max-height:50px}
+ #podcast .ep h3{grid-column:2;font-size:13px;line-height:1.16;margin:0;align-self:end}
+ #podcast .ep-listen{grid-column:2;min-height:36px;padding:5px 13px;font-size:13px;margin:0;align-self:start}
+ #podcast .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
 <body class=""><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0.02 0.18 0.42 0.66 0.87 1 1"/></feComponentTransfer></filter></defs></svg>
 
 <!-- библиотека рисунков: винтажная ботаника и атрибуты путешествий -->
@@ -1369,13 +1408,10 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
       <svg class="hero-path" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 40C80 52 150 20 220 30S340 54 396 22" fill="none" stroke="var(--pink-d)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
       
       <picture class="walk-picture">
- <source media="(max-width:699px)" srcset="assets/masha-phone-still.webp">
- <img fetchpriority="high" class="hero-walk" src="assets/masha-large-still.webp" width="496" height="890" alt="Маша идёт с чемоданом">
+ <source media="(max-width:699px)" srcset="assets/masha-phone-still.webp?v=2">
+ <img fetchpriority="high" class="hero-walk" src="assets/masha-large-still.webp?v=2" width="662" height="1188" alt="Маша идёт с чемоданом">
 </picture>
-<template id="walk-motion"><picture class="walk-picture">
- <source media="(max-width:699px)" srcset="assets/masha-phone.webp">
- <img decoding="async" class="hero-walk" src="assets/masha-large.webp" width="496" height="890" alt="Маша идёт с чемоданом">
-</picture></template>
+<template id="walk-motion"><video class="hero-walk hero-video" muted loop playsinline preload="auto" width="662" height="1188" aria-hidden="true" data-webm="assets/masha-walk.webm?v=3" data-webm-small="assets/masha-walk-phone.webm?v=3" data-hevc="assets/masha-walk.mp4?v=3" data-hevc-small="assets/masha-walk-phone.mp4?v=3"></video></template>
       <svg class="hero-flowers" viewBox="0 0 237 304" aria-hidden="true"><use href="#stk-palm_blue"/></svg>
     </div>
   </div>
@@ -1486,7 +1522,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     </details>
     <details class="reveal">
       <summary>Где слушать подкаст?</summary>
-      <div class="answer">Все выпуски Travel Time собраны в <a href="https://music.yandex.ru/album/6880299">Яндекс Музыке</a>.</div>
+      <div class="answer">Все выпуски «Без попутчиков» собраны в <a href="https://music.yandex.ru/album/6880299">Яндекс Музыке</a>.</div>
     </details>
     <details class="reveal">
       <summary>Как стать гостем или предложить тему?</summary>
@@ -1542,9 +1578,9 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
     <div class="success-copy">
       <h3 id="prototype-message">Спасибо за заказ!</h3>
       <p>Желаем самых ярких впечатлений в поездке!</p>
-      <p class="success-delivery">Гайд будет отправлен на почту «<strong id="success-email"></strong>» в течение суток. Уже сейчас можешь скачать его, нажав на кнопку.</p>
+      <p class="success-delivery">Гайд будет отправлен на почту <strong id="success-email"></strong> в течение суток. Уже сейчас можешь скачать его, нажав на кнопку.</p>
       <p class="success-help">Ошибка в адресе или есть вопрос? <a href="mailto:iyuliylis@icloud.com">Напиши нам</a>.</p>
-      <div class="success-actions"><button class="btn" type="submit">На главную</button><a id="download-guide" class="btn" href="bali.pdf" download autofocus>Скачать гайд</a></div><p id="guide-download-links" class="success-help" hidden>Если браузер скачал один файл, открой второй отдельно. <a id="download-main-separately" href="bali.pdf" download>Гайд</a> · <a id="download-gift" href="novogodnie-marshruty.pdf" download>Обложка подарка</a></p>
+      <div class="success-actions"><button class="btn" type="submit">На главную</button><a id="download-guide" class="btn" href="bali.pdf" download autofocus>Скачать гайд</a></div>
     </div>
   </form>
 </dialog>
@@ -1564,7 +1600,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
       <label for="cart-email">Почта</label>
       <input id="cart-email" required type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="cart-delivery cart-email-error">
       <p id="cart-email-error" role="alert" hidden></p>
-      <p id="cart-delivery">После оформления PDF можно скачать. Мы отправим гайд на указанную почту вручную.</p>
+      <p id="cart-delivery">После покупки гайд будет доступен для мгновенного скачивания, а также будет направлен на электронную почту.</p>
       <button class="btn" id="checkout-preview" type="button" aria-haspopup="dialog">Оформить заказ</button>
     </section>
   </div>
@@ -1642,13 +1678,6 @@ placeMap();
   email.addEventListener('input', clearEmailError);
   const checkout = document.getElementById('checkout-preview');
   const download = document.getElementById('download-guide');
-  const separateFiles = document.getElementById('guide-download-links');
-  const separateMain = document.getElementById('download-main-separately');
-  const giftDownload = document.getElementById('download-gift');
-  download.addEventListener('click', () => {
-    separateFiles.hidden = false;
-    setTimeout(() => giftDownload.click(), 400);
-  });
   email.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) {
       event.preventDefault();
@@ -1673,9 +1702,8 @@ placeMap();
     }
     const gift = guide.id === 'bali' && expiry > Date.now();
     confirmation.querySelector('#success-email').textContent = address;
-    download.href = separateMain.href = guide.pdf;
-    download.download = separateMain.download = guide.id+'.pdf';
-    separateFiles.hidden = true;
+    download.href = guide.pdf;
+    download.download = guide.id+'.pdf';
     confirmation.querySelector('.success-copy > p').textContent = 'Желаем самых ярких впечатлений в поездке!';
     confirmation.querySelector('.success-cover').src = guide.cover;
     void Trip.order(guide,address,gift).catch(error => console.warn('Заказ не записан.',error.message));
@@ -1982,20 +2010,7 @@ window.addEventListener('hashchange',()=>{const target=document.getElementById(l
 (function(){
   var sec=document.querySelector('.sg'); if(!sec) return;
   const phoneLayout = matchMedia('(max-width:699px), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:950px)');
-  if (phoneLayout.matches) {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      sec.classList.add('mobile-waiting');
-      const arrival = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          sec.classList.add('mobile-arrival');
-          setTimeout(() => sec.classList.add('mobile-ready'), 950);
-          arrival.disconnect();
-        }
-      }, {threshold:0.25});
-      arrival.observe(sec);
-    }
-    return;
-  }
+  if (phoneLayout.matches) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<700) return;
   sec.classList.add('sg-anim');
   var stage=sec.querySelector('.sg-stage'), grid=sec.querySelector('.sg-grid'),
@@ -2096,25 +2111,51 @@ const scenes=new IntersectionObserver(entries=>{
 scenes.observe(document.getElementById('world'));
 </script><script>
 (()=>{
- const still=document.querySelector('.walk-picture'), pref=matchMedia('(prefers-reduced-motion: reduce)');
- const scene=still.parentElement;
- let motion, visible=false;
+ const still=document.querySelector('.hero-art .walk-picture');
+ const template=document.getElementById('walk-motion');
+ if(!still||!template)return;
+ const scene=still.parentElement, pref=matchMedia('(prefers-reduced-motion: reduce)'), small=matchMedia('(max-width:699px)');
+ const ua=navigator.userAgent;
+ const appleMobile=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const macSafari=/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/(Chrome|Chromium|Edg|OPR|FxiOS|CriOS)/.test(ua);
+ const preferHevc=appleMobile||macSafari;
+ let video=null, visible=false;
+ function stop(){
+  if(video){
+   video.pause();
+   video.removeAttribute('src');
+   video.load();
+   video.remove();
+   video=null;
+  }
+  scene.classList.remove('is-playing');
+ }
+ function start(){
+  if(pref.matches||!visible||document.hidden||video)return;
+  const next=document.importNode(template.content.firstElementChild,true);
+  const src=preferHevc
+   ?next.dataset[small.matches?'hevcSmall':'hevc']
+   :next.dataset[small.matches?'webmSmall':'webm'];
+  if(!src)return;
+  next.muted=true;next.loop=true;next.playsInline=true;
+  next.addEventListener('loadeddata',()=>{
+   if(next!==video||pref.matches||!visible)return;
+   scene.classList.add('is-playing');
+   const playing=next.play();
+   if(playing&&playing.catch)playing.catch(()=>{if(next===video)stop()});
+  },{once:true});
+  next.addEventListener('error',()=>{if(next===video)stop()},{once:true});
+  video=next;
+  scene.append(next);
+  next.src=src;
+ }
  function refresh(){
-  if(pref.matches){
-   if(motion?.isConnected)motion.replaceWith(still);
-   return;
-  }
-  if(!visible)return;
-  if(!motion){
-   motion=document.importNode(document.getElementById('walk-motion').content.firstElementChild,true);
-   const img=motion.querySelector('img');
-   img.onload=refresh;
-   img.onerror=()=>{if(motion.isConnected)motion.replaceWith(still)};
-  }
-  if(motion.querySelector('img').naturalWidth && still.isConnected)still.replaceWith(motion);
+  if(pref.matches||!visible||document.hidden){stop();return}
+  start();
  }
  pref.addEventListener('change',refresh);
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(scene);
+ document.addEventListener('visibilitychange',refresh);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()},{threshold:0.01}).observe(scene);
 })();
 </script><dialog id="nextGuide" aria-labelledby="destName"><form method="dialog"><button class="dialog-close" aria-label="Закрыть"></button><img alt=""><div><span class="kicker">Скоро в продаже</span><h2 id="destName"></h2><p></p><button class="btn">К каталогу</button></div></form></dialog>
 <script>
@@ -2131,8 +2172,11 @@ preview.onclick=e=>{if(e.target===preview)preview.close()};
   const cart=document.getElementById('guide-cart');
   const email=document.getElementById('cart-email');
   if(view){
+    let layoutWidth=0;
     const resize=()=>{
-      if(!cart.open)return;
+      if(!cart.open){layoutWidth=0;return;}
+      const availableWidth=document.documentElement.clientWidth;
+      if(!layoutWidth || Math.abs(availableWidth-layoutWidth)>40){layoutWidth=availableWidth;cart.style.setProperty('--cart-layout-width',layoutWidth+'px');}
       cart.style.setProperty('--cart-top',(view.offsetTop+8)+'px');
       cart.style.setProperty('--cart-height',Math.max(1,view.height-16)+'px');
       if(document.activeElement===email){
