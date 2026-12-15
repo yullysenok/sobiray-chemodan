@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="image" type="image/webp" href="assets/masha-phone.webp?v=4" media="(max-width:699px) and (prefers-reduced-motion:no-preference)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/masha-large.webp?v=4" media="(min-width:700px) and (prefers-reduced-motion:no-preference)" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Собирай чемодан</title>
@@ -114,9 +116,6 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.4}
 .hero-btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .hero-art{position:relative;justify-self:center;width:min(100%,calc(min(70svh,600px) * .557));aspect-ratio:662 / 1188}
 .hero-walk{position:relative;z-index:2;display:block;width:100%;height:auto;animation:none}
-.hero-art .hero-video{position:absolute;z-index:2;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;background:transparent}
-.hero-art.is-playing .walk-picture{opacity:0}
-.hero-art.is-playing .hero-video{opacity:1}
 @keyframes stroll{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .hero-ground{position:absolute;z-index:1;left:4%;right:-6%;bottom:-2%;height:7%;border-radius:8px;background:var(--paper-2)}
 .hero-path{position:absolute;z-index:0;left:-60%;right:-40%;bottom:-4%;width:200%;height:14%}
@@ -1341,7 +1340,29 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
  #podcast .reveal{opacity:1;transform:none}
 }
 </style>
-</head>
+<style id="readable-podcast">
+#top .hero-art.reveal{opacity:1;transform:none;transition:none}
+.hero-art .walk-picture{opacity:1!important}
+#podcast{padding-bottom:72px}
+#podcast .cards3{position:relative;z-index:1}
+body:has([data-view="podcast"]:not([hidden])) footer.sec{margin-top:0}
+body:has([data-view="podcast"]:not([hidden])) footer.sec>.wave{height:28px;top:-27px;bottom:auto}
+@media(max-width:699px){
+ #podcast{padding:24px 16px 64px}
+ #podcast h1{font-size:32px;line-height:1.1;margin:0 0 16px}
+ #podcast>.col>p:not(.pl-title){font-size:16px;line-height:1.45;margin:0 0 18px}
+ #podcast .pl-title{font-size:12px;line-height:1.35;margin:0 0 8px;letter-spacing:.06em}
+ #podcast .platforms{margin:0 0 22px}
+ #podcast .pl{font-size:15px;min-height:44px;padding:7px 12px}
+ #podcast .pl-ic,#podcast .pl-ic img{width:28px;height:28px}
+ #podcast .cards3{gap:12px}
+ #podcast .ep{grid-template-columns:78px minmax(0,1fr);padding:12px;gap:7px 12px}
+ #podcast .ep .ph{height:59px}
+ #podcast .ep .ph .episode-cover,#podcast .ep .ph .episode-cover img{height:59px!important;max-height:59px}
+ #podcast .ep h3{font-size:17px;line-height:1.22}
+ #podcast .ep-listen{font-size:15px;min-height:44px;padding:7px 16px}
+}
+</style></head>
 <body class=""><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0.02 0.18 0.42 0.66 0.87 1 1"/></feComponentTransfer></filter></defs></svg>
 
 <!-- библиотека рисунков: винтажная ботаника и атрибуты путешествий -->
@@ -1408,10 +1429,11 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec > .wave{height:clamp(28
       <svg class="hero-path" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 40C80 52 150 20 220 30S340 54 396 22" fill="none" stroke="var(--pink-d)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
       
       <picture class="walk-picture">
- <source media="(max-width:699px)" srcset="assets/masha-phone-still.webp?v=2">
- <img fetchpriority="high" class="hero-walk" src="assets/masha-large-still.webp?v=2" width="662" height="1188" alt="Маша идёт с чемоданом">
+ <source media="(prefers-reduced-motion: reduce) and (max-width:699px)" srcset="assets/masha-phone-still.webp?v=4">
+ <source media="(prefers-reduced-motion: reduce)" srcset="assets/masha-large-still.webp?v=4">
+ <source media="(max-width:699px)" srcset="assets/masha-phone.webp?v=4">
+ <img fetchpriority="high" loading="eager" decoding="async" class="hero-walk" src="assets/masha-large.webp?v=4" width="496" height="890" alt="Маша идёт с чемоданом">
 </picture>
-<template id="walk-motion"><video class="hero-walk hero-video" muted loop playsinline preload="auto" width="662" height="1188" aria-hidden="true" data-webm="assets/masha-walk.webm?v=3" data-webm-small="assets/masha-walk-phone.webm?v=3" data-hevc="assets/masha-walk.mp4?v=3" data-hevc-small="assets/masha-walk-phone.mp4?v=3"></video></template>
       <svg class="hero-flowers" viewBox="0 0 237 304" aria-hidden="true"><use href="#stk-palm_blue"/></svg>
     </div>
   </div>
@@ -1678,6 +1700,27 @@ placeMap();
   email.addEventListener('input', clearEmailError);
   const checkout = document.getElementById('checkout-preview');
   const download = document.getElementById('download-guide');
+  let downloadBlob=null, downloadTask=null, downloadUrl=null;
+  function prepareDownload(url){
+    if(downloadBlob)URL.revokeObjectURL(downloadBlob);
+    downloadBlob=null;downloadUrl=url;
+    downloadTask=fetch(url).then(response=>{if(!response.ok)throw Error('download');return response.arrayBuffer()}).then(bytes=>{
+      const blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+      if(downloadUrl!==url){URL.revokeObjectURL(blobUrl);return null;}
+      downloadBlob=blobUrl;return blobUrl;
+    }).catch(()=>null);
+  }
+  download.addEventListener('click',async event=>{
+    event.preventDefault();
+    if(download.getAttribute('aria-busy')==='true')return;
+    download.setAttribute('aria-busy','true');
+    const url=downloadBlob || await downloadTask;
+    download.removeAttribute('aria-busy');
+    if(!url){prepareDownload(download.href);download.textContent='Повторить скачивание';return;}
+    const link=document.createElement('a');link.href=url;link.download=download.download||'bali.pdf';
+    document.body.append(link);link.click();link.remove();download.textContent='Скачать гайд';
+  });
+
   email.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) {
       event.preventDefault();
@@ -1704,6 +1747,8 @@ placeMap();
     confirmation.querySelector('#success-email').textContent = address;
     download.href = guide.pdf;
     download.download = guide.id+'.pdf';
+    download.textContent='Скачать гайд';
+    prepareDownload(guide.pdf);
     confirmation.querySelector('.success-copy > p').textContent = 'Желаем самых ярких впечатлений в поездке!';
     confirmation.querySelector('.success-cover').src = guide.cover;
     void Trip.order(guide,address,gift).catch(error => console.warn('Заказ не записан.',error.message));
@@ -2109,54 +2154,6 @@ const scenes=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'500px'});
 scenes.observe(document.getElementById('world'));
-</script><script>
-(()=>{
- const still=document.querySelector('.hero-art .walk-picture');
- const template=document.getElementById('walk-motion');
- if(!still||!template)return;
- const scene=still.parentElement, pref=matchMedia('(prefers-reduced-motion: reduce)'), small=matchMedia('(max-width:699px)');
- const ua=navigator.userAgent;
- const appleMobile=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const macSafari=/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/(Chrome|Chromium|Edg|OPR|FxiOS|CriOS)/.test(ua);
- const preferHevc=appleMobile||macSafari;
- let video=null, visible=false;
- function stop(){
-  if(video){
-   video.pause();
-   video.removeAttribute('src');
-   video.load();
-   video.remove();
-   video=null;
-  }
-  scene.classList.remove('is-playing');
- }
- function start(){
-  if(pref.matches||!visible||document.hidden||video)return;
-  const next=document.importNode(template.content.firstElementChild,true);
-  const src=preferHevc
-   ?next.dataset[small.matches?'hevcSmall':'hevc']
-   :next.dataset[small.matches?'webmSmall':'webm'];
-  if(!src)return;
-  next.muted=true;next.loop=true;next.playsInline=true;
-  next.addEventListener('loadeddata',()=>{
-   if(next!==video||pref.matches||!visible)return;
-   scene.classList.add('is-playing');
-   const playing=next.play();
-   if(playing&&playing.catch)playing.catch(()=>{if(next===video)stop()});
-  },{once:true});
-  next.addEventListener('error',()=>{if(next===video)stop()},{once:true});
-  video=next;
-  scene.append(next);
-  next.src=src;
- }
- function refresh(){
-  if(pref.matches||!visible||document.hidden){stop();return}
-  start();
- }
- pref.addEventListener('change',refresh);
- document.addEventListener('visibilitychange',refresh);
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()},{threshold:0.01}).observe(scene);
-})();
 </script><dialog id="nextGuide" aria-labelledby="destName"><form method="dialog"><button class="dialog-close" aria-label="Закрыть"></button><img alt=""><div><span class="kicker">Скоро в продаже</span><h2 id="destName"></h2><p></p><button class="btn">К каталогу</button></div></form></dialog>
 <script>
 const ideas={london:'Пройти по Южному берегу Темзы, заглянуть на рынок Боро и встретить вечер у Тауэрского моста.',georgia:'Побродить по старому Тбилиси, подняться к крепости Нарикала и выделить день на Кахетию.',serbia:'Начать с крепости Калемегдан в Белграде и съездить на набережную Дуная в Нови-Саде.',vietnam:'Попробовать уличную еду в Ханое и отправиться к известняковым островам бухты Халонг.','sri-lanka':'Увидеть чайные плантации Эллы, пройти к Девятиарочному мосту и отдохнуть на юге острова.','saint-petersburg':'Провести утро в Эрмитаже, пройти вдоль Мойки и дождаться разводки мостов в сезон навигации.',istanbul:'Начать у Голубой мечети, заглянуть на Египетский базар и переплыть Босфор на пароме.',altai:'Проехать по Чуйскому тракту до слияния Чуи и Катуни и увидеть цветные холмы Кызыл-Чина.',morocco:'Заблудиться на улочках Марракеша, заглянуть в сад Мажорель и уехать к океану в Эс-Сувейру.'};
