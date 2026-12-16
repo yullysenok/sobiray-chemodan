@@ -1360,7 +1360,31 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec>.wave{height:28px;top:-
  #podcast .ep h3{font-size:17px;line-height:1.22}
  #podcast .ep-listen{font-size:15px;min-height:44px;padding:7px 16px}
 }
-</style></head>
+</style><style id="podcast-faq-static-entry">
+/* Both pages render in their final positions, without entrance or scroll animation. */
+html:has([data-view="podcast"]:not([hidden])),
+html:has([data-view="faq"]:not([hidden])),
+body:has([data-view="podcast"]:not([hidden])),
+body:has([data-view="faq"]:not([hidden])) { scroll-behavior: auto !important; }
+:is(#podcast, #faq),
+:is(#podcast, #faq) *,
+:is(#podcast, #faq) *::before,
+:is(#podcast, #faq) *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:is(#podcast, #faq) .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+}
+:is(#podcast, #faq) > .deco {
+  transform: none !important;
+  translate: none !important;
+}
+</style>
+</head>
 <body class=""><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 0.02 0.18 0.42 0.66 0.87 1 1"/></feComponentTransfer></filter></defs></svg>
 
 <!-- библиотека рисунков: винтажная ботаника и атрибуты путешествий -->
@@ -1492,11 +1516,11 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec>.wave{height:28px;top:-
   <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C180 6 360 6 540 30s360 50 540 26 300-40 360-36V80Z"/></svg>
   <img loading="lazy" class="deco tl" src="assets/e028e28d7e3b7e80.webp" alt="" width="360" height="191" style="top:32px;left:1%;width:clamp(84px,12vw,205px);max-width:calc((100% - min(78vw,930px))/2 - 1% - 12px);height:auto">
   <svg class="deco hide-m" viewBox="0 0 176 145" aria-hidden="true" style="right:5%;top:80px;width:130px;rotate:-8deg"><use href="#stk-camera1"/></svg>
-  <div class="col reveal">
+  <div class="col">
     <h1>Подкаст</h1><p>В выпусках подкаста блогеры, эксперты, турагенты и другие представители индустрии делятся опытом и советами, которые помогут почувствовать уверенность в одиночной поездке. Мы показываем, что соло-путешествия — это совсем не страшно.</p></div>
   <div class="col"><p class="pl-title">Все выпуски на платформе</p><div class="platforms"><a class="pl" href="https://music.yandex.ru/album/6880299" target="_blank" rel="noopener"><span class="pl-ic"><img src="assets/d9fa50c9d0526716.png" alt=""></span>Яндекс Музыка</a></div></div>
   <div class="wide cards3">
-    <article class="ep reveal">
+    <article class="ep">
       <figure>
         <div class="ph">
           <picture class="episode-cover"><source media="(max-width:699px)" srcset="assets/podcast-compass-v2.webp"><img loading="lazy" src="assets/podcast-compass-v2.webp" width="900" height="600" alt="Компас, пальма и цветок"></picture>
@@ -1504,7 +1528,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec>.wave{height:28px;top:-
       </figure>
       <h3>Как подготовиться к первой соло-поездке?</h3><a class="btn line ep-listen" href="https://music.yandex.ru/album/6880299/track/124542854?utm_source=web&amp;utm_medium=copy_link" target="_blank" rel="noopener" data-episode-title="Как найти себя в пути?" aria-label="Слушать выпуск «Как найти себя в пути?»">Слушать</a>
     </article>
-    <article class="ep reveal">
+    <article class="ep">
       <figure>
         <div class="ph">
           <picture class="episode-cover"><source media="(max-width:699px)" srcset="assets/podcast-passport.webp"><img loading="lazy" src="assets/podcast-passport.webp" width="900" height="600" alt="Обложка выпуска: паспорт и самолёт"></picture>
@@ -1512,7 +1536,7 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec>.wave{height:28px;top:-
       </figure>
       <h3>Визы, документы, паспорт. Как разобраться с документами для поездки в новую страну?</h3><a class="btn line ep-listen" href="https://music.yandex.ru/album/6880299/track/118056116?utm_source=web&amp;utm_medium=copy_link" target="_blank" rel="noopener" data-episode-title="Что нужно для переезда в Грузию?" aria-label="Слушать выпуск «Что нужно для переезда в Грузию?»">Слушать</a>
     </article>
-    <article class="ep reveal">
+    <article class="ep">
       <figure>
         <div class="ph">
           <picture class="episode-cover"><source media="(max-width:699px)" srcset="assets/b49c179f1f16762a.webp"><img loading="lazy" src="assets/942830b1afdd1242.webp" width="900" height="600" alt="Обложка выпуска: шляпа и цветы"></picture>
@@ -1530,19 +1554,19 @@ body:has([data-view="podcast"]:not([hidden])) footer.sec>.wave{height:28px;top:-
   <img loading="lazy" class="deco tl hide-m" src="assets/69b689fb3404d11b.webp" width="241" height="234" alt="" aria-hidden="true" style="top:60px;left:4%;width:110px;rotate:-12deg">
   <div class="col faq">
     <h1>Вопросы и ответы</h1>
-    <details class="reveal">
+    <details class="">
       <summary>Подойдёт ли гайд новичку?</summary>
       <div class="answer">Да, подробный гайд подойдёт как для новичков, так и для опытных путешественников.</div>
     </details>
-    <details class="reveal">
+    <details class="">
       <summary>Как открыть гайд после заказа?</summary>
       <div class="answer">После оформления нажми «Скачать гайд».</div>
     </details>
-    <details class="reveal">
+    <details class="">
       <summary>Где слушать подкаст?</summary>
       <div class="answer">Все выпуски «Без попутчиков» собраны в <a href="https://music.yandex.ru/album/6880299">Яндекс Музыке</a>.</div>
     </details>
-    <details class="reveal">
+    <details class="">
       <summary>Как стать гостем или предложить тему?</summary>
       <div class="answer">Мы всегда открыты к сотрудничеству! Пиши на почту <a href="mailto:iyuliylis@icloud.com">iyuliylis@icloud.com</a>.</div>
     </details>
@@ -1848,9 +1872,26 @@ placeMap();
       }
       target.scrollIntoView({block:'start'});
     } else {
-      window.scrollTo(0,0);
+      if (view.dataset.view === 'podcast' || view.dataset.view === 'faq') {
+        window.scrollTo({top:0, left:0, behavior:'instant'});
+      } else {
+        window.scrollTo(0,0);
+      }
     }
   }
+  // Intercept these routes before the browser starts native smooth anchor scrolling.
+  document.addEventListener('click', function(event){
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+    if (url.hash !== '#podcast' && url.hash !== '#faq') return;
+    event.preventDefault();
+    if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+    render();
+  });
+  window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
   render();
 })();
